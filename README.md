@@ -4,7 +4,7 @@
 
 **Android 超低延迟流媒体播放器 SDK**
 
-支持 RTSP、RTMP、HLS、HTTP-FLV、H.264/H.265、软硬件解码、OpenGL ES、截图、录像、自动重连、多路播放及 YUV 数据处理。
+支持 RTSP、RTMP、HLS、HTTP-FLV、H.264/H.265、软硬件解码、OpenGL ES、Vulkan、截图、录像、自动重连、多路播放及 YUV 数据处理。
 
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-6.1.1-007808?logo=ffmpeg)
@@ -18,7 +18,7 @@
 
 > **免费版允许个人和企业商用。**
 >
-> 不限制应用、设备和最终用户数量，同一时刻最多播放一路；只有多路并发和 YUV 数据导出需要商业授权。
+> 不限制应用、设备和最终用户数量，同一时刻最多播放一路；多路并发、图像导出和 AI 分析输入需要商业授权。
 
 ## 效果演示
 
@@ -36,7 +36,8 @@
 - 支持 RTSP、RTMP、HLS、HTTP-FLV、RTP、UDP、TCP
 - 支持 H.264、H.265/HEVC、MPEG-4 和最高 4K 视频
 - 支持 MediaCodec 硬件解码和 FFmpeg 软件解码
-- 支持 OpenGL ES 3.0+ 硬件加速渲染
+- 支持 OpenGL ES 3.0+ 渲染和 Vulkan 视频播放（Android 8.0+）
+- 支持 Vulkan 共享图像、自有模型接入及可选 NCNN GPU 实时识别
 - 支持截图、录像、自动重连及异步 API
 - 支持 Android 7.0+（API 24）
 - 支持 arm64-v8a、armeabi-v7a、x86_64
@@ -51,9 +52,10 @@
 | 多路并发 | — | ✅ |
 | 截图、录像、4K | ✅ | ✅ |
 | H.264/H.265 软硬解 | ✅ | ✅ |
-| OpenGL ES、自动重连 | ✅ | ✅ |
+| OpenGL ES、Vulkan 播放、自动重连 | ✅ | ✅ |
 | YUV 数据导出 | — | ✅ |
 | RGB/BGR 模型输入预处理 | — | ✅ |
+| GPU 图像获取与 AI 分析输入 | — | ✅ |
 
 ## Demo 截图
 
@@ -78,13 +80,15 @@ Demo 已获得专用展示授权，可以体验多路播放和 YUV 数据处理�
 
 ## 文档与示例
 
-完整的接入步骤、配置项、播放器生命周期、截图录像及 RGB/YUV API 请查看 [Android API 参考](Android-API-Reference.md)。
+完整的接入步骤、配置项、播放器生命周期、截图录像及 RGB/YUV、Vulkan AI API 请查看 [Android API 参考](Android-API-Reference.md)。
 
 仓库内提供以下可运行示例：
 
 - [单路播放](app/src/main/java/com/jxj/ffmpegrtspplayer/SinglePlayerActivity.kt)
+- [Vulkan AI 实时识别](app/src/main/java/com/jxj/ffmpegrtspplayer/VulkanAiActivity.kt)
+- [Vulkan 模型接入](docs/vulkan-ai.md)
 - [多路播放](app/src/main/java/com/jxj/ffmpegrtspplayer/MultiPlayerActivity.kt)
-- [YUV 主动取帧](app/src/main/java/com/jxj/ffmpegrtspplayer/YUVTestActivity.java)
+- [YUV 主动取帧](app/src/main/java/com/jxj/ffmpegrtspplayer/YUVTestActivity.kt)
 - [当前 Android API 参考](Android-API-Reference.md)
 - [YUV 主动取帧迁移说明](docs/yuv-pull-migration.md)
 
@@ -159,19 +163,12 @@ HARDWARE + OPENGL_TEXTURE + useGpuRgb(true)
 
 
 
-## 主动取帧版本接入
+## Vulkan 播放与 AI 识别
 
-本示例代码已迁移到 `LatestYuvFrameSource` / `YuvFrameLease`，需要配套新版
-`ffmpegrtsp-lib.aar`。本次同步不替换 `app/libs/` 中的 AAR，请自行放入新版后构建。
-新版核心与 AI runtime 应使用配套发布产物。
+首页“Vulkan 视频播放”进入单路播放页面，默认选择 Vulkan；可体验低延迟、音频、截图、录制及前后台播放恢复。“画面变换”提供旋转、镜像、翻转和放大。
 
-YUV 页面使用 `HARDWARE + OPENGL_TEXTURE`，支持 NV21/NV12/YUV420P、输出尺寸和最大
-FPS；在单个后台线程取帧、保存和释放 lease。保存成功会打印完整路径及文件大小，文件位于
-应用外部私有目录 `files/yuv/`，不会出现在系统相册。页面可滚动，帧信息定期刷新。
+“Vulkan AI 实时识别”使用独立 NCNN Vulkan 插件，内置 YOLOv8n 示例模型，显示检测框、类别和置信度。支持分析频率、置信度阈值及自有模型配置；离开识别页面自动停止并释放资源。原 OpenGL AI 页面保留。
 
-旧软件解码 YUV 回调、处理后回写渲染和 Headless 回调分析示例已经移除。AI 页面继续通过
-`attachAiSession(...)` 使用 SDK 内置 AI，新版 SDK 内部使用主动 RGB Source；不应同时为
-同一路流另开 RGB Source。需要自行运行模型时，参照 API 文档中的 RGB 主动取帧示例。
+`app/libs/` 中的核心 AAR 已包含 Vulkan 功能，`ffmpegrtsp-ai-vulkan-ncnn.aar` 为可选 GPU 推理插件。仅使用播放器的应用无需依赖推理插件或打包示例模型。模型配置及替换方法见 [Vulkan 模型接入](docs/vulkan-ai.md)。
 
-AAR 中的 `proguard.txt` 由库的 `consumer-rules.pro` 生成，宿主 R8 自动读取。
-本仓库 `docs/sdk-r8/` 保存对应 SDK 的规则供核对，不需要在宿主再重复引入。
+示例模型与标签位于 `app/src/main/assets/models/vulkan-yolov8n/`，来源和许可见 [模型许可说明](licenses/YOLOv8n/README.md)。模型许可独立于 SDK 商业授权。

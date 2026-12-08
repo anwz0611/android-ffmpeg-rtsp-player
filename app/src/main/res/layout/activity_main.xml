@@ -31,7 +31,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="用于 RTSP 视频流的预览、监看、录制和诊断。"
+                android:text="低延迟视频播放、多路监看与实时 AI 识别。"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -56,7 +56,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="直接进入单路预览或多路监看。"
+                android:text="选择播放方式或体验实时识别。"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 
@@ -85,10 +85,16 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="10dp"
-                android:text="AI 识别能力"
+                android:text="AI 识别（OpenGL）"
                 android:textSize="15sp"
                 app:backgroundTint="@color/brand_secondary"
                 app:cornerRadius="8dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_vulkan_player" android:layout_width="match_parent" android:layout_height="48dp"
+                android:layout_marginTop="10dp" android:text="Vulkan 视频播放" app:backgroundTint="@color/brand_primary" app:cornerRadius="8dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_vulkan_ai" android:layout_width="match_parent" android:layout_height="48dp"
+                android:layout_marginTop="10dp" android:text="Vulkan AI 实时识别" app:backgroundTint="@color/brand_secondary" app:cornerRadius="8dp" />
         </LinearLayout>
 
         <LinearLayout
@@ -111,7 +117,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="这些页面用于画面处理、YUV 验证和无画面分析。"
+                android:text="获取视频数据或调整画面显示效果。"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 

@@ -37,6 +37,8 @@
                 android:orientation="horizontal"
                 android:padding="16dp">
 
+                <Button android:id="@+id/btn_capture" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="截图" />
+                <Button android:id="@+id/btn_video_transform" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="画面变换" />
                 <Button
                     android:id="@+id/btn_toggle_orientation"
                     android:layout_width="wrap_content"
@@ -207,6 +209,7 @@
                     android:id="@+id/rb_renderer_hw_cpu_frame_opengl"
                     android:layout_width="1dp"
                     android:layout_height="1dp" />
+                    <RadioButton android:id="@+id/rb_renderer_hw_vulkan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="硬解 / Vulkan（Android 8.0+）" />
 
                 <RadioButton
                     android:id="@+id/rb_renderer_sw_opengl"

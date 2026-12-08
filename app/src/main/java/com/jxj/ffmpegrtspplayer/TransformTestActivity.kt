@@ -65,6 +65,7 @@ class TransformTestActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
         setContentView(R.layout.activity_transform_test)
         applyEdgeToEdge(findViewById(android.R.id.content), top = true, bottom = true)
 
+        title = if (intent.getBooleanExtra("vulkan", false)) "Vulkan 画面变换" else "画面变换"
         initViews()
         setupListeners()
         updateZoomCenterLabel()
@@ -92,7 +93,7 @@ class TransformTestActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
         zoomCenterYTextView = findViewById(R.id.zoomCenterYTextView)
         zoomValueTextView = findViewById(R.id.zoomValueTextView)
 
-        urlEditText.setText("rtsp://192.168.1.46:8554/screen")
+        urlEditText.setText(intent.getStringExtra("rtsp_url") ?: "rtsp://192.168.1.10:554/live")
         zoomCenterXSeekBar.progress = 50
         zoomCenterYSeekBar.progress = 50
         videoSurface.holder.addCallback(this)
@@ -158,7 +159,7 @@ class TransformTestActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
             this,
             videoSurface,
             StreamConfig.Builder(url)
-                .video(VideoOptions.software())
+                .video(if (intent.getBooleanExtra("vulkan", false)) VideoOptions.hardware(StreamConfig.HardwareRenderMode.VULKAN) else VideoOptions.software())
                 .audio(AudioOptions.disabled())
                 .build()
         )

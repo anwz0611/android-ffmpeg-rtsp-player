@@ -1,5 +1,8 @@
 package com.jxj.ffmpegrtspplayer
 
+import android.content.Intent
+import android.os.Build
+import com.jxj.ffmpegrtsp.lib.capture.FrameCaptureRequest
 import android.content.pm.ActivityInfo
 import android.content.res.Configuration
 import android.os.Bundle
@@ -85,6 +88,8 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
     private lateinit var statusInfoSection: View
     private lateinit var btnPlay: Button
     private lateinit var btnStop: Button
+    private lateinit var btnCapture: Button
+    private lateinit var btnTransform: Button
     private lateinit var btnRecord: Button
     private lateinit var btnDestroy: Button
     private lateinit var btnToggleOrientation: Button
@@ -99,6 +104,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
     private lateinit var switchRecoveryEnabled: SwitchMaterial
     private lateinit var rgTransportProtocol: RadioGroup
     private lateinit var rgRendererType: RadioGroup
+    private lateinit var rbRendererHwVulkan: RadioButton
     private lateinit var rbRendererHwSurfaceDirect: RadioButton
     private lateinit var rbRendererHwOpenGlTexture: RadioButton
     private lateinit var rbRendererHwCpuFrameOpenGl: RadioButton
@@ -146,6 +152,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
     private var monitoringStartTime = 0L
     private var totalUpdates = 0L
     private var pendingUiFormState: UiFormState? = null
+    private var appliedFormState: UiFormState? = null
 
     private val performanceMonitorHandler = Handler(Looper.getMainLooper())
     private val performanceMonitorRunnable = object : Runnable {
@@ -174,6 +181,8 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
         etRtspUrl = findViewById(R.id.et_rtsp_url)
         btnPlay = findViewById(R.id.btn_play)
         btnStop = findViewById(R.id.btn_stop)
+        btnCapture = findViewById(R.id.btn_capture)
+        btnTransform = findViewById(R.id.btn_video_transform)
         btnRecord = findViewById(R.id.btn_record)
         btnDestroy = findViewById(R.id.btn_destroy)
         btnToggleOrientation = findViewById(R.id.btn_toggle_orientation)
@@ -188,6 +197,8 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
         switchRecoveryEnabled = findViewById(R.id.switch_recovery_enabled)
         rgTransportProtocol = findViewById(R.id.rg_transport_protocol)
         rgRendererType = findViewById(R.id.rg_renderer_type)
+        rbRendererHwVulkan = findViewById(R.id.rb_renderer_hw_vulkan)
+        rbRendererHwVulkan.isEnabled = Build.VERSION.SDK_INT >= 26
         rbRendererHwSurfaceDirect = findViewById(R.id.rb_renderer_hw_surface_direct)
         rbRendererHwOpenGlTexture = findViewById(R.id.rb_renderer_hw_opengl_texture)
         rbRendererHwCpuFrameOpenGl = findViewById(R.id.rb_renderer_hw_cpu_frame_opengl)
@@ -228,6 +239,18 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
         switchSoftwareDecode.setOnCheckedChangeListener { _, _ -> updateRendererOptions() }
         btnPlay.setOnClickListener { ensurePlayerAndPlay() }
         btnStop.setOnClickListener { stopPlayer() }
+        btnCapture.setOnClickListener { captureVideo() }
+        btnTransform.setOnClickListener {
+            if (player?.isRecording() == true) {
+                showToast("请先停止录制")
+            } else {
+                val address = etRtspUrl.text.toString().trim()
+                val vulkan = selectedHardwareRenderMode() == StreamConfig.HardwareRenderMode.VULKAN && !switchSoftwareDecode.isChecked
+                releasePlayer()
+                startActivity(Intent(this, TransformTestActivity::class.java)
+                    .putExtra("vulkan", vulkan).putExtra("rtsp_url", address))
+            }
+        }
         btnRecord.setOnClickListener { toggleRecording() }
         btnDestroy.setOnClickListener { releasePlayer() }
         btnToggleOrientation.setOnClickListener { toggleOrientation() }
@@ -241,7 +264,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
         }
 
         val currentPlayer = player
-        if (currentPlayer != null && !currentPlayer.isReleased()) {
+        if (currentPlayer != null && !currentPlayer.isReleased() && captureUiFormState() == appliedFormState) {
             isPlaybackRequested = true
             playbackRequestedAtMs = System.currentTimeMillis()
             playbackStartedAtMs = 0L
@@ -264,6 +287,8 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
             return
         }
 
+        if (currentPlayer != null) releasePlayer()
+        appliedFormState = captureUiFormState()
         isPlaybackRequested = true
         playbackRequestedAtMs = System.currentTimeMillis()
         playbackStartedAtMs = 0L
@@ -434,6 +459,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
 
     private fun selectedHardwareRenderMode(): StreamConfig.HardwareRenderMode {
         return when (rgRendererType.checkedRadioButtonId) {
+            R.id.rb_renderer_hw_vulkan -> StreamConfig.HardwareRenderMode.VULKAN
             R.id.rb_renderer_hw_opengl_texture -> StreamConfig.HardwareRenderMode.OPENGL_TEXTURE
             R.id.rb_renderer_hw_cpu_frame_opengl -> StreamConfig.HardwareRenderMode.CPU_FRAME_OPENGL
             else -> StreamConfig.HardwareRenderMode.SURFACE_DIRECT
@@ -450,6 +476,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
     private fun updateRendererOptions() {
         val softwareDecode = switchSoftwareDecode.isChecked
 
+        rbRendererHwVulkan.visibility = if (softwareDecode) View.GONE else View.VISIBLE
         rbRendererHwSurfaceDirect.visibility = if (softwareDecode) View.GONE else View.VISIBLE
         rbRendererHwOpenGlTexture.visibility = if (softwareDecode) View.GONE else View.VISIBLE
         rbRendererHwCpuFrameOpenGl.visibility = if (softwareDecode) View.GONE else View.VISIBLE
@@ -457,7 +484,8 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
         rbRendererSwSurface.visibility = if (softwareDecode) View.VISIBLE else View.GONE
 
         val checkedId = rgRendererType.checkedRadioButtonId
-        val validForHardware = checkedId == R.id.rb_renderer_hw_surface_direct ||
+        val validForHardware = (checkedId == R.id.rb_renderer_hw_vulkan && Build.VERSION.SDK_INT >= 26) ||
+            checkedId == R.id.rb_renderer_hw_surface_direct ||
             checkedId == R.id.rb_renderer_hw_opengl_texture ||
             checkedId == R.id.rb_renderer_hw_cpu_frame_opengl
         val validForSoftware = checkedId == R.id.rb_renderer_sw_opengl ||
@@ -509,6 +537,39 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
         player?.stop()
         stopPerformanceMonitoring()
         refreshStateFromPlayer()
+    }
+
+    private fun captureVideo() {
+        val current = player ?: return
+        if (!current.isPlaying() || !surfaceView.holder.surface.isValid) {
+            showToast("请等待视频画面恢复")
+            return
+        }
+        runWithMediaStoreWriteAccess(onGranted = {
+            val name = "capture_${System.currentTimeMillis()}.jpg"
+            val file = try {
+                MediaStoreSaver.createPendingFile(this, MediaStoreSaver.Collection.IMAGE, name)
+            } catch (error: Exception) {
+                showToast("无法保存截图: ${error.message}")
+                return@runWithMediaStoreWriteAccess
+            }
+            val request = FrameCaptureRequest.Builder()
+                .targetWidth(surfaceView.width).targetHeight(surfaceView.height)
+                .outputPath(file.absolutePath).returnBytes(false).build()
+            current.captureFrame(request, {
+                thread(name = "single-capture-save") {
+                    runCatching {
+                        MediaStoreSaver.saveToAlbum(this, file, name, "image/jpeg", MediaStoreSaver.Collection.IMAGE)
+                    }.onSuccess { saved ->
+                        file.delete()
+                        runOnUiThread { showToast("截图已保存: ${saved.displayPath}") }
+                    }.onFailure { error ->
+                        runOnUiThread { showToast("保存失败，截图保留在: ${file.absolutePath}") }
+                        Log.e(TAG, "save capture failed", error)
+                    }
+                }
+            }, { code, message -> runOnUiThread { showToast("截图失败: $code / $message") } })
+        })
     }
 
     private fun toggleRecording() {
@@ -579,6 +640,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
         stopPerformanceMonitoring()
         player?.release()
         player = null
+        appliedFormState = null
         currentState = emptyState()
         isPlaybackRequested = false
         playbackRequestedAtMs = 0L
@@ -660,6 +722,8 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
 
             btnPlay.isEnabled = !isPlaying && !isPending
             btnStop.isEnabled = hasPlayer && isPlaying && !isPending
+            btnCapture.isEnabled = hasPlayer && state.isPlaying && state.hasSurface() && !isPending
+            btnTransform.isEnabled = !isRecording && !isPending
             btnRecord.isEnabled = (isPlaying || isRecording) && !isPending
             btnDestroy.isEnabled = hasPlayer && !isPending
             btnRecord.text = if (isRecording) "停止录制" else "录制"
@@ -975,6 +1039,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
             }
         } else {
             when (rgRendererType.checkedRadioButtonId) {
+                R.id.rb_renderer_hw_vulkan -> "Vulkan"
                 R.id.rb_renderer_hw_opengl_texture -> "OpenGL Texture"
                 R.id.rb_renderer_hw_cpu_frame_opengl -> "CPU Frame OpenGL"
                 else -> "Surface Direct"
@@ -1074,13 +1139,13 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
 
     private fun defaultUiFormState(): UiFormState {
         return UiFormState(
-            rtspUrl = DEFAULT_RTSP_URL,
+            rtspUrl = intent.getStringExtra("rtsp_url") ?: DEFAULT_RTSP_URL,
             rtspKeepAliveEnabled = true,
             softwareDecode = false,
             audioEnabled = true,
             recoveryEnabled = true,
             transportCheckedId = R.id.rb_transport_tcp,
-            rendererCheckedId = R.id.rb_renderer_hw_surface_direct,
+            rendererCheckedId = if (intent.getBooleanExtra("vulkan", false) && Build.VERSION.SDK_INT >= 26) R.id.rb_renderer_hw_vulkan else R.id.rb_renderer_hw_surface_direct,
             latencyCheckedId = R.id.rb_latency_ultra_low,
             clockCheckedId = R.id.rb_clock_auto,
             bufferSize = "8192",

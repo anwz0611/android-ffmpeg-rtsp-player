@@ -64,6 +64,7 @@ android {
 
 dependencies {
     implementation(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar", "*.aar"))))
+    implementation("androidx.lifecycle:lifecycle-common:2.8.7")
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)

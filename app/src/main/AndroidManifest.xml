@@ -2,6 +2,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- VulkanAiActivity checks API 26 before using the optional inference plugin. -->
+    <uses-sdk tools:overrideLibrary="com.jxj.ffmpegrtsp.ai.vulkan.ncnn" />
+
     <!-- 网络权限 -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -35,6 +38,8 @@
             android:configChanges="orientation|screenSize|keyboardHidden"
             android:screenOrientation="portrait"
             android:label="@string/single_player" />
+        <activity android:name=".VulkanAiActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" android:label="Vulkan AI 实时识别" />
         <activity
             android:name=".AiDemoActivity"
             android:exported="false"

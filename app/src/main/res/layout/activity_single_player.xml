@@ -156,6 +156,10 @@
                     android:text="重置连接" />
             </LinearLayout>
 
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                <Button android:id="@+id/btn_capture" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="截图" />
+                <Button android:id="@+id/btn_video_transform" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="画面变换" />
+            </LinearLayout>
             <Button
                 android:id="@+id/btn_toggle_orientation"
                 android:layout_width="match_parent"
@@ -534,7 +538,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="硬解有 3 种渲染方式，软解有 2 种。切换软解开关时，会显示对应可选项。"
+                    android:text="硬解有 4 种渲染方式，软解有 2 种。切换软解开关时，会显示对应可选项。"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
 
@@ -563,6 +567,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="硬解 / CPU_FRAME_OPENGL：CPU 帧转 OpenGL，偏兼容调试" />
+                    <RadioButton android:id="@+id/rb_renderer_hw_vulkan" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="硬解 / Vulkan（Android 8.0+）" />
 
                     <RadioButton
                         android:id="@+id/rb_renderer_sw_opengl"

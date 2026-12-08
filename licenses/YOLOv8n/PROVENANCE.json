@@ -1,0 +1,28 @@
+{
+  "model": {
+    "repository": "https://github.com/nihui/ncnn-assets",
+    "commit": "45681cf121a3b12caab69c94f8b0ca336024e054",
+    "paramGitBlob": "897bd9f149b198ddd08a77bda693f92a525171d5",
+    "weightsGitBlob": "15c2a80e50d3c42be588bfb03c4b46085de36c36",
+    "upstream": "https://github.com/ultralytics/ultralytics",
+    "license": "AGPL-3.0"
+  },
+  "fixtures": {
+    "repository": "https://github.com/ultralytics/ultralytics",
+    "tag": "v8.3.0",
+    "tree": "6e43d1e1e5db72afbf686dee6745669bcb124b0a",
+    "gpu-detection-license.txt": {
+      "gitBlob": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e",
+      "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0"
+    },
+    "bus-upstream.jpg": {
+      "gitBlob": "40eaaf5c330d0c498fbe1dcacf9bb8bf566797fe",
+      "sha256": "c02019c4979c191eb739ddd944445ef408dad5679acab6fd520ef9d434bfbc63"
+    },
+    "coco-upstream.yaml": {
+      "gitBlob": "3bb9aacc3f41dcd9a643b52f0b50a2f037e51972",
+      "sha256": "bd6f98a2e18775c39a4d5214080c87fcb163d367c18a2fcf2609371bab00c0b8"
+    },
+    "reference": "bus 810x1080 -> integer nearest 240x320, RGB114 padding left/right40, fixed 320 square PNG; PrepareDetectionFixture.java"
+  }
+}

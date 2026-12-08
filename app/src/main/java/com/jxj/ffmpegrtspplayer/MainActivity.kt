@@ -2,7 +2,9 @@ package com.jxj.ffmpegrtspplayer
 
 import android.content.Intent
 import android.os.Bundle
+import android.os.Build
 import android.widget.Button
+import android.widget.Toast
 
 
 class MainActivity : BaseInsetsActivity() {
@@ -31,6 +33,16 @@ class MainActivity : BaseInsetsActivity() {
     }
 
     private fun setupClickListeners() {
+        findViewById<Button>(R.id.btn_vulkan_player).setOnClickListener {
+            if (Build.VERSION.SDK_INT >= 26) {
+                startActivity(Intent(this, SinglePlayerActivity::class.java).putExtra("vulkan", true))
+            } else {
+                Toast.makeText(this, "Vulkan 需要 Android 8.0 或更高版本", Toast.LENGTH_LONG).show()
+            }
+        }
+        findViewById<Button>(R.id.btn_vulkan_ai).setOnClickListener {
+            startActivity(Intent(this, VulkanAiActivity::class.java))
+        }
         btnSinglePlayer.setOnClickListener {
             startActivity(Intent(this, SinglePlayerActivity::class.java))
         }
