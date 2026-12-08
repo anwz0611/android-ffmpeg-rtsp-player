@@ -4,7 +4,7 @@
 
 **Android 超低延迟流媒体播放器 SDK**
 
-支持 RTSP、RTMP、HLS、HTTP-FLV、H.264/H.265、软硬件解码、OpenGL ES、Vulkan、截图、录像、自动重连、多路播放及 YUV 数据处理。
+支持 RTSP、RTMP、SRT、HTTP/HTTPS（HLS、FLV、MP4）、H.264/H.265、软硬件解码、OpenGL ES、Vulkan、截图、录像、自动重连、多路播放及 YUV 数据处理。
 
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-6.1.1-007808?logo=ffmpeg)
@@ -33,7 +33,7 @@
 ## 功能特点
 
 - 硬件解码参考延迟 80–120ms，软件解码参考延迟 120–200ms
-- 支持 RTSP、RTMP、HLS、HTTP-FLV、RTP、UDP、TCP
+- 支持 RTSP、RTMP、SRT（MPEG-TS）、HTTP/HTTPS（HLS、FLV、MP4）、RTP、UDP、TCP
 - 支持 H.264、H.265/HEVC、MPEG-4 和最高 4K 视频
 - 支持 MediaCodec 硬件解码和 FFmpeg 软件解码
 - 支持 OpenGL ES 3.0+ 渲染和 Vulkan 视频播放（Android 8.0+）
@@ -91,6 +91,8 @@ Demo 已获得专用展示授权，可以体验多路播放和 YUV 数据处理�
 - [YUV 主动取帧](app/src/main/java/com/jxj/ffmpegrtspplayer/YUVTestActivity.kt)
 - [当前 Android API 参考](Android-API-Reference.md)
 - [YUV 主动取帧迁移说明](docs/yuv-pull-migration.md)
+
+
 
 ## R8 / ProGuard 混淆配置
 
