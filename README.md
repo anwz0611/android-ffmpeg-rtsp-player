@@ -80,7 +80,7 @@ Demo 已获得专用展示授权，可以体验多路播放和 YUV 数据处理�
 
 ## 文档与示例
 
-完整的接入步骤、配置项、播放器生命周期、截图录像及 RGB/YUV、Vulkan AI API 请查看 [Android API 参考](Android-API-Reference.md)。
+完整的接入步骤、配置项、播放器生命周期、截图录像及 RGB/YUV、Vulkan AI API 请查看 [Android API 参考](https://github.com/anwz0611/android-ffmpeg-rtsp-player/wiki)。
 
 仓库内提供以下可运行示例：
 
