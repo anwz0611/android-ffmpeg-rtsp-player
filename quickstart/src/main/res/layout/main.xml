@@ -1,0 +1,33 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="#091526" android:fillViewport="true" android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="RTSP Quickstart" android:textStyle="bold" android:textSize="26sp" android:textColor="#F0F6FF"/>
+        <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/intro" android:layout_marginTop="8dp" android:minLines="2"
+            android:accessibilityLiveRegion="polite" android:textColor="#BDD0E5"/>
+        <FrameLayout android:id="@+id/stage" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="#030912" android:layout_marginTop="12dp" android:layout_marginBottom="12dp">
+            <SurfaceView android:id="@+id/video" android:layout_width="match_parent" android:layout_gravity="center" android:layout_height="200dp"/>
+        </FrameLayout>
+        <Button android:id="@+id/sample" android:layout_width="match_parent" android:layout_height="60dp"
+            android:text="@string/sample" android:textColor="#091526" android:textAllCaps="false"
+            app:backgroundTint="#51F0C2" app:cornerRadius="12dp"/>
+        <EditText android:id="@+id/url" android:layout_width="match_parent" android:layout_height="60dp"
+            android:layout_marginTop="14dp" android:inputType="textUri|textNoSuggestions"
+            android:hint="@string/address" android:textSize="15sp" android:singleLine="true"
+            android:imeOptions="actionGo|flagNoPersonalizedLearning" android:saveEnabled="false"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <Button android:id="@+id/play" android:layout_width="0dp" android:layout_weight="2"
+                android:layout_height="58dp" android:text="@string/start" android:textAllCaps="false"
+                android:textColor="#091526" app:backgroundTint="#86BDFF" app:cornerRadius="12dp"/>
+            <Button android:id="@+id/stop" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="58dp" android:text="@string/stop" android:textAllCaps="false"
+                android:textColor="#FFFFFF" android:layout_marginStart="10dp" app:backgroundTint="#254063" app:cornerRadius="12dp"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

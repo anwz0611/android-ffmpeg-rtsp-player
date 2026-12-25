@@ -1,0 +1,12 @@
+<resources>
+    <string name="intro">没有摄像头？先试播 12 秒无声样片，也可以粘贴自己的视频地址。</string>
+    <string name="sample">播放离线样片</string>
+    <string name="address">RTSP、RTMP、SRT 或 HTTP(S) 地址</string>
+    <string name="start">播放地址</string>
+    <string name="stop">停止</string>
+    <string name="invalid">请输入包含协议和主机名的视频地址</string>
+    <string name="loading">正在打开视频…</string>
+    <string name="playing">播放中</string>
+    <string name="stopped">已停止</string>
+    <string name="failure">无法播放视频（%1$s）</string>
+</resources>

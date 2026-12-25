@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "FfmpegRtspPlayer"
 include(":app")
- 
+
+include(":quickstart")

@@ -1,0 +1,21 @@
+# 更新记录
+
+## [2.0.1](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · 2026-12-25
+
+### 试用与接入
+
+- 新增 [Quickstart](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt) 中英文轻量应用。没有摄像头时可播放 12 秒 H.264 离线样片，也可粘贴 RTSP、RTMP、SRT 和 HTTP(S) 地址。
+- 提供 [RTP 包注入示例](quickstart/src/main/java/com/jxj/rtsp/quickstart/OfflineSample.kt)，展示如何等待接收端就绪、按帧率送包及停止播放。
+- 发布页单独提供核心 AAR、轻量 APK、完整 Demo APK、FFmpeg 对应源码和 SHA-256 校验文件。新增[英文指南](README.en.md)和[版本化 API 文档](Android-API-Reference.md)。
+
+### 播放核心
+
+- 更新 FFmpeg 至 8.1.4，arm64-v8a、armeabi-v7a、x86_64 的 libffmpeg.so 均采用 16 KB ELF 段对齐。
+- 改进 RTSP 建连、超时取消、断流恢复与 TCP 统计。加入 H.264/H.265 RTP 损坏检测，在服务端协商支持时提供 RTCP 关键帧反馈。
+- 改进低延迟音画同步及 Surface 释放处理。可通过[状态与统计](Android-API-Reference.md#十二状态与统计)排查卡顿。
+
+### 升级
+
+替换应用的核心 AAR，保留已有包名与自己的签名。使用原生库拆分打包时请同时更新每个目标架构的播放器和 FFmpeg 库。使用可选 AI 插件时，请核对 [Demo 的依赖](app/libs) 和[模型配置](docs/vulkan-ai.md)。单路免费商用及多路、分析输入的授权范围见[首页](README.md)。
+
+[此前发布的版本](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases)

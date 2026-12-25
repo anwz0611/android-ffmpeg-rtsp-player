@@ -35,7 +35,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="输入 RTSP 地址后即可预览。"
+                android:text="支持 RTSP、SRT、RTMP 和 HTTP(S) 视频源。"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
@@ -43,7 +43,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:hint="RTSP 地址"
+                android:hint="视频地址"
                 app:boxBackgroundMode="outline"
                 app:helperText="示例：rtsp://192.168.1.10:554/live"
                 app:startIconDrawable="@android:drawable/ic_menu_share">
@@ -52,7 +52,7 @@
                     android:id="@+id/et_rtsp_url"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="RTSP 地址"
+                    android:hint="视频地址"
                     android:inputType="textUri"
                     android:text="rtsp://stream.strba.sk:1935/strba/VYHLAD_JAZERO.stream" />
             </com.google.android.material.textfield.TextInputLayout>

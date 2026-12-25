@@ -31,7 +31,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:text="低延迟视频播放、多路监看与实时 AI 识别。"
+                android:text="FFmpeg 8.1.4  ·  RTSP  /  SRT  /  RTMP  /  HTTPS"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -56,7 +56,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="选择播放方式或体验实时识别。"
+                android:text="第一次使用？选择单路预览，粘贴视频地址后点击播放。"
                 android:textColor="@color/text_secondary"
                 android:textSize="12sp" />
 

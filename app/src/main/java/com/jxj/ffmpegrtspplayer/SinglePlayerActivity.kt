@@ -259,7 +259,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
     private fun ensurePlayerAndPlay() {
         val url = etRtspUrl.text.toString().trim()
         if (url.isEmpty()) {
-            showToast("请输入 RTSP 地址")
+            showToast("请输入视频地址")
             return
         }
 

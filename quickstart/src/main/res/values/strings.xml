@@ -1,0 +1,12 @@
+<resources>
+    <string name="intro">Start with the silent 12-second clip or paste your own stream URL.</string>
+    <string name="sample">Play offline sample</string>
+    <string name="address">RTSP, RTMP, SRT or HTTP(S) URL</string>
+    <string name="start">Play URL</string>
+    <string name="stop">Stop</string>
+    <string name="invalid">Enter a supported URL with a host.</string>
+    <string name="loading">Opening video…</string>
+    <string name="playing">Playing</string>
+    <string name="stopped">Stopped</string>
+    <string name="failure">Cannot play video (%1$s)</string>
+</resources>
