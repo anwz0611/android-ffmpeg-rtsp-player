@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Android RTSP Player · 低延迟视频播放 SDK</title>
+    <meta
+      name="description"
+      content="为网络摄像头、无人机和机器人接入低延迟视频。支持 RTSP、RTMP、SRT 和 HLS。下载 Android APK 离线试播，或生成 Kotlin 和 Java 接入代码。"
+    />
+    <meta name="theme-color" content="#08151d" />
+    <link rel="canonical" href="https://anwz0611.github.io/android-ffmpeg-rtsp-player/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://anwz0611.github.io/android-ffmpeg-rtsp-player/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://anwz0611.github.io/android-ffmpeg-rtsp-player/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Android RTSP Player · 低延迟视频播放 SDK" />
+    <meta
+      property="og:description"
+      content="为网络摄像头、无人机和机器人接入低延迟视频。支持 RTSP、RTMP、SRT 和 HLS。下载 Android APK 离线试播，或生成 Kotlin 和 Java 接入代码。"
+    />
+    <meta property="og:url" content="https://anwz0611.github.io/android-ffmpeg-rtsp-player/" />
+    <meta
+      property="og:image"
+      content="https://anwz0611.github.io/android-ffmpeg-rtsp-player/assets/social.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./assets/player.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./player.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="./" class="brand"
+          ><img src="./assets/player.svg" width="32" height="32" alt="" />RTSP Player</a
+        >
+        <nav>
+          <a href="#start">接入示例</a><a href="#downloads">下载</a
+          ><a
+            href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/Android-API-Reference.md"
+            >API 文档</a
+          >
+        </nav>
+        <div class="links">
+          <a href="en/" hreflang="en" id="language">English</a>
+          <a class="gh" href="https://github.com/anwz0611/android-ffmpeg-rtsp-player"
+            >GitHub
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M7 6h11v11" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="lead">
+            <a
+              class="eyebrow"
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1"
+              ><span></span>ANDROID VIDEO SDK <b>/</b> v2.0.1</a
+            >
+            <h1>一行代码，<br /><em>接通实时视频</em></h1>
+            <p>在 Android 上低延迟预览摄像头、无人机和机器人的画面。没有设备？用内置样片就能试播。</p>
+            <div class="row">
+              <a
+                class="btn solid"
+                href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk"
+                ><svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                >下载轻量 APK</a
+              >
+              <button class="scan" data-qr="quick" aria-label="扫码下载轻量 APK" title="扫码下载">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-4m-3-3v3m7-7v.2" />
+                </svg>
+              </button>
+              <a class="textlink" href="#start"
+                >生成接入代码<svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+              ></a>
+            </div>
+            <small>20.2 MiB <i>·</i> Android 7.0+ <i>·</i> 单路免费商用</small>
+          </div>
+          <div class="monitor">
+            <div class="panel">
+              <div class="toolbar">
+                <span class="source"><span class="dot"></span>示例回放</span
+                ><span id="feed">01 / OBJECT DETECTION</span>
+              </div>
+              <div class="screen">
+                <video
+                  id="film"
+                  src="./assets/detection.mp4"
+                  poster="./assets/detection.jpg"
+                  muted
+                  playsinline
+                  loop
+                  preload="metadata"
+                  aria-label="实时目标识别演示录像"
+                ></video>
+                <button id="toggle" aria-label="播放">
+                  <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M3 2v12l11-6z" />
+                  </svg>
+                </button>
+                <div class="progress"><div></div></div>
+              </div>
+              <div class="options">
+                <button data-film="detection" aria-pressed="true">AI 目标识别</button>
+                <button data-film="preview" aria-pressed="false">离线样片</button>
+              </div>
+            </div>
+            <div class="console"><span>StreamPlayer</span><em>.play</em>(this, video, url)</div>
+          </div>
+        </div>
+      </section>
+      <div class="specs">
+        <div class="wrap">
+          <div><span>输入协议</span>RTSP · SRT · RTMP · HLS</div>
+          <div><span>视频编码</span>H.264 · H.265</div>
+          <div><span>解码引擎</span>MediaCodec · FFmpeg 8.1.4</div>
+          <div><span>图像渲染</span>OpenGL ES · Vulkan</div>
+        </div>
+      </div>
+      <section class="wrap block" id="start">
+        <div class="kicker">01 / QUICKSTART</div>
+        <h2>生成你的播放代码</h2>
+        <p>
+          将
+          <a
+            href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpegrtsp-lib.aar"
+            >核心 AAR</a
+          >
+          放进 <code>app/libs/</code>。选择播放方式，依次复制依赖、权限和
+          Activity，保留项目包名并替换示例地址。
+        </p>
+        <div class="builder">
+          <form id="settings">
+            <label
+              >视频源<select name="protocol">
+                <option>RTSP</option>
+                <option>RTMP</option>
+                <option>SRT</option>
+                <option>HLS</option>
+                <option>HTTPS MP4</option>
+              </select></label
+            >
+            <label id="transport"
+              >传输方式<select name="transport">
+                <option>TCP</option>
+                <option>UDP</option>
+              </select></label
+            >
+            <label
+              >解码方式<select name="decoder">
+                <option value="hardware">MediaCodec 硬解</option>
+                <option value="software">FFmpeg 软解 + OpenGL</option>
+              </select></label
+            >
+            <label class="audio"><input type="checkbox" name="audio" />开启音频</label>
+            <div class="switch">
+              <button type="button" data-language="kt" aria-pressed="true">Kotlin</button
+              ><button type="button" data-language="java" aria-pressed="false">Java</button>
+            </div>
+            <button type="button" id="share" aria-live="polite">分享这套配置</button>
+          </form>
+          <div class="editor">
+            <div class="files">
+              <button data-file="gradle" aria-pressed="false">1. Gradle</button>
+              <button data-file="xml" aria-pressed="false">2. Manifest</button>
+              <button data-file="activity" aria-pressed="true">3. Activity</button>
+            </div>
+            <div class="filename">
+              <span id="file"></span
+              ><button id="copy">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 9h12v12H9zM15 5V3H3v12h2" /></svg
+                ><span aria-live="polite">复制代码</span>
+              </button>
+            </div>
+            <pre tabindex="0"><code id="code"></code></pre>
+            <noscript
+              ><a href="https://github.com/anwz0611/android-ffmpeg-rtsp-player#readme"
+                >查看静态示例</a
+              ></noscript
+            >
+          </div>
+        </div>
+        <div class="under">
+          <p>使用 AppCompat 主题，minSdk ≥ 24。播放器跟随 Activity 暂停、恢复和释放。</p>
+          <a
+            href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt"
+            >Quickstart 源码
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M7 6h11v11" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="band" id="downloads">
+        <div class="wrap block">
+          <div class="kicker">02 / DOWNLOADS</div>
+          <h2>选择适合你的版本</h2>
+          <p>
+            v2.0.1 <i>·</i> arm64-v8a / armeabi-v7a / x86_64 <i>·</i>
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/SHA256SUMS.txt"
+              >SHA-256</a
+            >
+          </p>
+          <div class="cards">
+            <article>
+              <div>
+                <span class="meta">20.2 MiB</span>
+                <h3>Quickstart</h3>
+                <p>无需摄像头，点击「播放离线样片」即可体验。也可以粘贴自己的流地址。</p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                  >轻量 APK</a
+                ><button class="scan" data-qr="quick" aria-label="扫码下载 Quickstart">
+                  <svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-4m-3-3v3m7-7v.2" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+            <article>
+              <div>
+                <span class="meta">15.4 MiB</span>
+                <h3>播放器 SDK</h3>
+                <p>在自己的 Android 应用中集成播放、截图和录像。无需打包 AI 模型。</p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn line"
+                  href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpegrtsp-lib.aar"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                  >核心 AAR</a
+                >
+              </div>
+            </article>
+            <article>
+              <div>
+                <span class="meta">174.1 MiB</span>
+                <h3>完整 AI Demo</h3>
+                <p>体验多路监看、YUV 取帧和目标识别。Vulkan 需要 Android 8.0+ 和兼容设备。</p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn line"
+                  href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/app-release.apk"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                  >完整 APK</a
+                ><button class="scan" data-qr="full" aria-label="扫码下载 完整 AI Demo">
+                  <svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-4m-3-3v3m7-7v.2" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block bottom">
+        <div>
+          <div class="kicker">03 / EXAMPLES</div>
+          <h2>从示例开始</h2>
+          <div class="examples">
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/quickstart/src/main/java/com/jxj/rtsp/quickstart/OfflineSample.kt"
+              >厂商 SDK 回调接入 RTP 包<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/app/src/main/java/com/jxj/ffmpegrtspplayer/SinglePlayerActivity.kt"
+              >摄像头预览、截图与录像<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/app/src/main/java/com/jxj/ffmpegrtspplayer/MultiPlayerActivity.kt"
+              >多路视频墙<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/docs/vulkan-ai.md"
+              >Vulkan 目标检测与自有模型<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <div class="kicker">04 / LICENSE</div>
+          <h2>商用与支持</h2>
+          <p>
+            个人和企业可免费商用，同一时刻最多播放一路，应用、设备和用户数量不限。多路并发、YUV
+            导出、RGB/BGR 预处理、GPU 取帧及 AI 输入需商业授权。
+          </p>
+          <p>
+            SDK 以闭源 AAR 提供。完整 Demo 的授权仅适用于示例包名与签名。模型和第三方组件遵循各自的许可。
+          </p>
+          <p class="support">
+            <a href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose"
+              >反馈问题<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+            <span>QQ 群 647718711</span>
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <strong>Android RTSP Player</strong><a download href="./assets/poster-zh.png">分享海报</a
+        ><a href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1">版本记录</a
+        ><a
+          href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpeg-8.1.4-android-source.tar"
+          >FFmpeg 源码</a
+        ><a href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/tree/v2.0.1/licenses"
+          >第三方许可</a
+        >
+      </div>
+    </footer>
+    <dialog aria-labelledby="qrtitle">
+      <button id="close" aria-label="关闭">×</button>
+      <h3 id="qrtitle">Quickstart</h3>
+      <img width="232" height="232" id="qr" alt="APK 下载二维码" />
+      <p>安卓手机扫码下载 APK</p>
+      <a id="direct"
+        >直接下载
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+      ></a>
+    </dialog>
+  </body>
+</html>
