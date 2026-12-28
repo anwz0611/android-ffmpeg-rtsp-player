@@ -2,13 +2,13 @@
 
 [中文](README.md) · **English** · [Product site](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/) · [API reference in Chinese](Android-API-Reference.md) · [Release notes](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · [Report a problem](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)
 
-**Low-latency RTSP playback for IP cameras, drones and robots.** On a local Android emulator, the median gap between source and playback was **67 ms** across 200 samples. The median frame gap was **4 frames**.
+**Low-latency RTSP playback on Android.** Watch the red digits. The top clock runs in a desktop browser. Below it, Quickstart plays that same desktop over RTSP in the MuMu Android emulator.
 
-[![Quickstart v2.0.1 on a local emulator. The source and Android clocks show a median gap of 67 ms over 200 samples.](screenshot/rtsp-clock-en.gif)](docs/rtsp-clock.md#english)
+[![Desktop clock and Android RTSP playback in one screen recording, both showing three millisecond digits](screenshot/desktop-rtsp.gif)][recording]
 
-**[Try your camera · APK][quick]** · **[Get the Android AAR][aar]** · [Full AI demo][full] · [Screenshot and 200 samples](docs/rtsp-clock.md#english)
+**[Try your camera · APK][quick]** · **[Get the Android AAR][aar]** · [Full AI demo][full] · [Pause the recording · MP4][recording]
 
-Paste your RTSP URL into Quickstart and tap **Play URL**. The figures above compare timestamps in a local H.264 stream. Camera encoding, network conditions and device hardware affect real-world latency.
+We recorded a 1080p H.264 stream with the v2.0.1 SDK and [FFmpeg software decoding with OpenGL](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/?protocol=RTSP&decoder=software#start). The [web clock](https://time.syiban.com/haomiao.php) updates in steps, so the visible gap is approximate.
 
 Free commercial use for one stream at a time. Android 7.0+ · FFmpeg 8.1.4 · arm64-v8a / armeabi-v7a / x86_64
 
@@ -108,7 +108,7 @@ Passing the activity as a `LifecycleOwner` handles pause, resume and release on 
 
 - **Inputs** include RTSP, RTMP, SRT with MPEG-TS, HLS, FLV and MP4 over HTTP(S), and RTP packet injection.
 - **Video** supports H.264/H.265, MediaCodec and FFmpeg decoding, OpenGL ES and Vulkan. Vulkan requires Android 8.0+ and compatible hardware. Check 4K playback on your target device.
-- **Live playback** includes reconnection, RTP damage detection and RTCP feedback. To measure end-to-end latency, film a source clock and the playback screen together. Record the device, network, GOP, resolution and decoder mode alongside the result. [Quickstart capture](docs/rtsp-clock.md#english) · [Earlier clock recording](screenshot/testv.gif)
+- **Live playback** includes reconnection, RTP damage detection and RTCP feedback. To measure end-to-end latency, film a source clock and the playback screen together. Record the device, network, GOP, resolution and decoder mode alongside the result. [Separate test-pattern measurements](docs/rtsp-clock.md#english) · [Earlier clock recording](screenshot/testv.gif)
 
 ## Build the examples
 
@@ -130,6 +130,7 @@ On Windows, run `gradlew.bat :quickstart:assembleDebug` from the project root. F
 
 [Report an issue](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose) with credentials and private URLs removed. For licensing and support, join QQ group **647718711**. If the sample helped you get your first stream running, a Star helps other Android developers find it.
 
+[recording]: https://raw.githubusercontent.com/anwz0611/android-ffmpeg-rtsp-player/main/screenshot/desktop-rtsp.mp4
 [quick]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk
 [aar]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpegrtsp-lib.aar
 [full]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/app-release.apk

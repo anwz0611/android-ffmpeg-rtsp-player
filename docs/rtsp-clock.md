@@ -1,8 +1,10 @@
-# RTSP 画面对拍 · Quickstart v2.0.1
+# 本机 RTSP 测试图采样 · Quickstart v2.0.1
 
-[返回动图](../README.md) · [English](#english) · [完整采样表](rtsp-clock.csv) · [下载同款 APK](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk)
+[查看测试图动图](../screenshot/rtsp-clock-zh.gif) · [English](#english) · [完整采样表](rtsp-clock.csv) · [下载同款 APK](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk)
 
-动图第一帧中，视频源显示 **11.329 秒**，Android 播放画面显示 **11.262 秒**，相差 **67 毫秒**。下图是此次采样的完整模拟器截图。对照圆盘里的帧号，源端是 596，播放端是 592。
+这组数据来自本机生成的测试图，首页的桌面录屏采用了另一条 RTSP 流和软解配置。
+
+测试图动图第一帧中，视频源显示 **11.329 秒**，Android 播放画面显示 **11.262 秒**，相差 **67 毫秒**。下图是此次采样的完整模拟器截图。对照圆盘里的帧号，源端是 596，播放端是 592。
 
 ![第 1 次采样的 Quickstart 原始画面，右侧时间 11.262 秒，帧号 0592](../screenshot/rtsp-clock-quickstart.png)
 
@@ -21,7 +23,9 @@
 
 ## English
 
-[Back to the animation](../README.en.md) · [Full Quickstart screenshot](../screenshot/rtsp-clock-quickstart.png) · [All 200 samples](rtsp-clock.csv) · [Download the APK](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk)
+[View the test pattern](../screenshot/rtsp-clock-en.gif) · [Full Quickstart screenshot](../screenshot/rtsp-clock-quickstart.png) · [All 200 samples](rtsp-clock.csv) · [Download the APK](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk)
+
+These measurements use a locally generated test pattern. The desktop recording on the project homepage uses a separate RTSP stream and software decoding.
 
 In the first sample, the source shows **11.329 s** at frame **596**. Quickstart shows **11.262 s** at frame **592**. The clocks differ by **67 ms**.
 

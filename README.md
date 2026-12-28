@@ -2,13 +2,13 @@
 
 **中文** · [English](README.en.md) · [产品官网](https://anwz0611.github.io/android-ffmpeg-rtsp-player/) · [API 文档](Android-API-Reference.md) · [版本记录](CHANGELOG.md) · [反馈问题](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)
 
-**在 Android 上低延迟预览网络摄像头、无人机和机器人的实时画面。** 这次本机模拟器对拍中，播放画面比视频源慢 **4 帧**，画面时钟相差 **67 ms**（均为中位数）。
+**Android 低延迟 RTSP 播放。** 看红色的三位毫秒数。上方是电脑浏览器里的时钟，下方是 MuMu 安卓模拟器里的 Quickstart，正在通过 RTSP 播放同一个桌面。
 
-[![v2.0.1 本机 RTSP 对拍，左侧是视频源，右侧是 Android 模拟器播放画面。200 次采样的时钟差中位数为 67 ms。](screenshot/rtsp-clock-zh.gif)](docs/rtsp-clock.md)
+[![桌面时钟与 Android RTSP 播放画面的同屏录制，上下均完整显示三位毫秒](screenshot/desktop-rtsp.gif)][recording]
 
-**[用自己的摄像头试播 · 下载 APK][quick]** · **[接入 Android · 下载 AAR][aar]** · [完整 AI Demo][full] · [查看原图和 200 次采样](docs/rtsp-clock.md)
+**[用自己的摄像头试播 · 下载 APK][quick]** · **[接入 Android · 下载 AAR][aar]** · [完整 AI Demo][full] · [下载 MP4 暂停对照][recording]
 
-打开 Quickstart，粘贴 RTSP 地址，点击 **播放地址**。上图比较的是本机 H.264 流的画面时间戳，实际摄像头延迟还受编码、网络和设备影响。
+录屏使用 v2.0.1 SDK、1080p H.264 桌面流和 [FFmpeg 软解 + OpenGL 渲染](https://anwz0611.github.io/android-ffmpeg-rtsp-player/?protocol=RTSP&decoder=software#start)。[网页时钟](https://time.syiban.com/haomiao.php)按间隔刷新，两处读数的差值仅供直观参考。
 
 个人和企业可免费商用，限同时播放一路。Android 7.0+ · FFmpeg 8.1.4 · arm64-v8a / armeabi-v7a / x86_64
 
@@ -108,7 +108,7 @@ public class PlayerActivity extends AppCompatActivity {
 
 - **输入** 支持 RTSP、RTMP、SRT（MPEG-TS）、HTTP(S) 下的 HLS、FLV、MP4 和 RTP 包注入。
 - **解码与显示** 支持 H.264/H.265、MediaCodec 硬解、FFmpeg 软解、OpenGL ES 和 Vulkan。Vulkan 要求 Android 8.0+ 及兼容设备，4K 能力取决于硬件和码流。
-- **延迟与恢复** 支持自动重连、RTP 损坏检测和 RTCP 反馈。评估端到端延迟时，建议用同一镜头同时拍下源端时钟和播放画面，记录网络、GOP、分辨率、解码模式和设备型号。[本次对拍记录](docs/rtsp-clock.md) · [早期时钟录像](screenshot/testv.gif) · [播放统计](Android-API-Reference.md#十二状态与统计)
+- **延迟与恢复** 支持自动重连、RTP 损坏检测和 RTCP 反馈。评估端到端延迟时，建议用同一镜头同时拍下源端时钟和播放画面，记录网络、GOP、分辨率、解码模式和设备型号。[独立测试图采样记录](docs/rtsp-clock.md) · [早期时钟录像](screenshot/testv.gif) · [播放统计](Android-API-Reference.md#十二状态与统计)
 
 ## 从源码运行示例
 
@@ -130,6 +130,7 @@ Windows 也可在仓库根目录运行 `gradlew.bat :quickstart:assembleDebug`�
 
 使用中遇到问题，欢迎[提交 Issue](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)，请隐藏账号、密码和私有地址。交流与商业授权可加入 **QQ 群 647718711**。如果项目帮你接通了第一路视频，欢迎点一个 Star。
 
+[recording]: https://raw.githubusercontent.com/anwz0611/android-ffmpeg-rtsp-player/main/screenshot/desktop-rtsp.mp4
 [quick]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk
 [aar]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpegrtsp-lib.aar
 [full]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/app-release.apk
