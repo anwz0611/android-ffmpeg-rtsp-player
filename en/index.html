@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Android RTSP Player · Low-latency video SDK</title>
+    <meta
+      name="description"
+      content="Play live video from IP cameras, drones and robots on Android. Try a camera-free offline APK and generate Kotlin or Java code for RTSP, RTMP, SRT and HLS."
+    />
+    <meta name="theme-color" content="#08151d" />
+    <link rel="canonical" href="https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/" />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/"
+    />
+    <link
+      rel="alternate"
+      hreflang="zh-CN"
+      href="https://anwz0611.github.io/android-ffmpeg-rtsp-player/"
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href="https://anwz0611.github.io/android-ffmpeg-rtsp-player/"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Android RTSP Player · Low-latency video SDK" />
+    <meta
+      property="og:description"
+      content="Play live video from IP cameras, drones and robots on Android. Try a camera-free offline APK and generate Kotlin or Java code for RTSP, RTMP, SRT and HLS."
+    />
+    <meta property="og:url" content="https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/" />
+    <meta
+      property="og:image"
+      content="https://anwz0611.github.io/android-ffmpeg-rtsp-player/assets/social.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="../assets/player.svg" />
+    <link rel="stylesheet" href="../style.css" />
+    <script src="../player.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a href="../en/" class="brand"
+          ><img src="../assets/player.svg" width="32" height="32" alt="" />RTSP Player</a
+        >
+        <nav>
+          <a href="#start">Code</a><a href="#downloads">Downloads</a
+          ><a
+            href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/Android-API-Reference.md"
+            >API docs (中文)</a
+          >
+        </nav>
+        <div class="links">
+          <a href="../" hreflang="zh-CN" id="language">中文</a>
+          <a class="gh" href="https://github.com/anwz0611/android-ffmpeg-rtsp-player"
+            >GitHub
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M7 6h11v11" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="lead">
+            <a
+              class="eyebrow"
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1"
+              ><span></span>ANDROID VIDEO SDK <b>/</b> v2.0.1</a
+            >
+            <h1>Live video.<br /><em>One line of code.</em></h1>
+            <p>
+              Bring low-latency camera, drone and robot feeds to Android. No camera handy? Try the
+              built-in offline clip.
+            </p>
+            <div class="row">
+              <a
+                class="btn solid"
+                href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk"
+                ><svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                >Try the APK</a
+              >
+              <button
+                class="scan"
+                data-qr="quick"
+                aria-label="Show Quickstart QR code"
+                title="Scan to download"
+              >
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-4m-3-3v3m7-7v.2" />
+                </svg>
+              </button>
+              <a class="textlink" href="#start"
+                >Get code<svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+              ></a>
+            </div>
+            <small>20.2 MiB <i>·</i> Android 7.0+ <i>·</i> One stream free for commercial use</small>
+          </div>
+          <div class="monitor">
+            <div class="panel">
+              <div class="toolbar">
+                <span class="source"><span class="dot"></span>DEMO REEL</span
+                ><span id="feed">01 / OBJECT DETECTION</span>
+              </div>
+              <div class="screen">
+                <video
+                  id="film"
+                  src="../assets/detection.mp4"
+                  poster="../assets/detection.jpg"
+                  muted
+                  playsinline
+                  loop
+                  preload="metadata"
+                  aria-label="Recorded detection demo"
+                ></video>
+                <button id="toggle" aria-label="Play">
+                  <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M3 2v12l11-6z" />
+                  </svg>
+                </button>
+                <div class="progress"><div></div></div>
+              </div>
+              <div class="options">
+                <button data-film="detection" aria-pressed="true">Object detection</button>
+                <button data-film="preview" aria-pressed="false">Offline clip</button>
+              </div>
+            </div>
+            <div class="console"><span>StreamPlayer</span><em>.play</em>(this, video, url)</div>
+          </div>
+        </div>
+      </section>
+      <div class="specs">
+        <div class="wrap">
+          <div><span>Protocols</span>RTSP · SRT · RTMP · HLS</div>
+          <div><span>Codecs</span>H.264 · H.265</div>
+          <div><span>Decoders</span>MediaCodec · FFmpeg 8.1.4</div>
+          <div><span>Rendering</span>OpenGL ES · Vulkan</div>
+        </div>
+      </div>
+      <section class="wrap block" id="start">
+        <div class="kicker">01 / QUICKSTART</div>
+        <h2>Build your player</h2>
+        <p>
+          Save the
+          <a
+            href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpegrtsp-lib.aar"
+            >core AAR</a
+          >
+          in <code>app/libs/</code>. Choose your settings, copy the dependencies, permissions and
+          activity, keep your package declaration and replace the sample URL.
+        </p>
+        <div class="builder">
+          <form id="settings">
+            <label
+              >Source<select name="protocol">
+                <option>RTSP</option>
+                <option>RTMP</option>
+                <option>SRT</option>
+                <option>HLS</option>
+                <option>HTTPS MP4</option>
+              </select></label
+            >
+            <label id="transport"
+              >Transport<select name="transport">
+                <option>TCP</option>
+                <option>UDP</option>
+              </select></label
+            >
+            <label
+              >Decoder<select name="decoder">
+                <option value="hardware">MediaCodec hardware</option>
+                <option value="software">FFmpeg software + OpenGL</option>
+              </select></label
+            >
+            <label class="audio"><input type="checkbox" name="audio" />Enable audio</label>
+            <div class="switch">
+              <button type="button" data-language="kt" aria-pressed="true">Kotlin</button
+              ><button type="button" data-language="java" aria-pressed="false">Java</button>
+            </div>
+            <button type="button" id="share" aria-live="polite">Share settings</button>
+          </form>
+          <div class="editor">
+            <div class="files">
+              <button data-file="gradle" aria-pressed="false">1. Gradle</button>
+              <button data-file="xml" aria-pressed="false">2. Manifest</button>
+              <button data-file="activity" aria-pressed="true">3. Activity</button>
+            </div>
+            <div class="filename">
+              <span id="file"></span
+              ><button id="copy">
+                <svg
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 9h12v12H9zM15 5V3H3v12h2" /></svg
+                ><span aria-live="polite">Copy code</span>
+              </button>
+            </div>
+            <pre tabindex="0"><code id="code"></code></pre>
+            <noscript
+              ><a href="https://github.com/anwz0611/android-ffmpeg-rtsp-player#readme"
+                >Read the static examples</a
+              ></noscript
+            >
+          </div>
+        </div>
+        <div class="under">
+          <p>Use an AppCompat theme and minSdk 24+. The player follows the activity lifecycle.</p>
+          <a
+            href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt"
+            >Quickstart source
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 18 18 6M7 6h11v11" /></svg
+          ></a>
+        </div>
+      </section>
+      <section class="band" id="downloads">
+        <div class="wrap block">
+          <div class="kicker">02 / DOWNLOADS</div>
+          <h2>Choose your download</h2>
+          <p>
+            v2.0.1 <i>·</i> arm64-v8a / armeabi-v7a / x86_64 <i>·</i>
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/SHA256SUMS.txt"
+              >SHA-256</a
+            >
+          </p>
+          <div class="cards">
+            <article>
+              <div>
+                <span class="meta">20.2 MiB</span>
+                <h3>Quickstart</h3>
+                <p>Tap Play offline sample for a 12-second clip or paste your own stream URL.</p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                  >Get APK</a
+                ><button class="scan" data-qr="quick" aria-label="Show QR code for Quickstart">
+                  <svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-4m-3-3v3m7-7v.2" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+            <article>
+              <div>
+                <span class="meta">15.4 MiB</span>
+                <h3>Player SDK</h3>
+                <p>
+                  Add playback, snapshots and recording to your Android app without bundling AI weights.
+                </p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn line"
+                  href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpegrtsp-lib.aar"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                  >Get AAR</a
+                >
+              </div>
+            </article>
+            <article>
+              <div>
+                <span class="meta">174.1 MiB</span>
+                <h3>Full AI demo</h3>
+                <p>
+                  Try multi-camera playback, YUV access and detection. Vulkan requires Android 8.0+ and
+                  compatible hardware.
+                </p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn line"
+                  href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/app-release.apk"
+                  ><svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+                  >Get full APK</a
+                ><button class="scan" data-qr="full" aria-label="Show QR code for Full AI demo">
+                  <svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h4v4h-4m-3-3v3m7-7v.2" />
+                  </svg>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap block bottom">
+        <div>
+          <div class="kicker">03 / EXAMPLES</div>
+          <h2>Explore the code</h2>
+          <div class="examples">
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/quickstart/src/main/java/com/jxj/rtsp/quickstart/OfflineSample.kt"
+              >Feed RTP packets from a vendor SDK<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/app/src/main/java/com/jxj/ffmpegrtspplayer/SinglePlayerActivity.kt"
+              >Preview, capture and record<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/app/src/main/java/com/jxj/ffmpegrtspplayer/MultiPlayerActivity.kt"
+              >Multi-camera video wall<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+            <a
+              href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/blob/v2.0.1/docs/vulkan-ai.md"
+              >Vulkan detection and custom models<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <div class="kicker">04 / LICENSE</div>
+          <h2>License and support</h2>
+          <p>
+            Personal and commercial use is free for one stream at a time, with unlimited apps, devices
+            and users. Concurrent streams, YUV export, RGB/BGR preprocessing, GPU frames and AI input
+            require a commercial license.
+          </p>
+          <p>
+            The SDK ships as a proprietary AAR. The full demo license is bound to its package and signing
+            key. Models and third-party libraries have their own licenses.
+          </p>
+          <p class="support">
+            <a href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose"
+              >Report an issue<svg
+                width="19"
+                height="19"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 18 18 6M7 6h11v11" /></svg
+            ></a>
+            <span>QQ group 647718711</span>
+          </p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <strong>Android RTSP Player</strong><a download href="../assets/poster-en.png">Share poster</a
+        ><a href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1"
+          >Release notes</a
+        ><a
+          href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpeg-8.1.4-android-source.tar"
+          >FFmpeg sources</a
+        ><a href="https://github.com/anwz0611/android-ffmpeg-rtsp-player/tree/v2.0.1/licenses"
+          >Licenses</a
+        >
+      </div>
+    </footer>
+    <dialog aria-labelledby="qrtitle">
+      <button id="close" aria-label="Close">×</button>
+      <h3 id="qrtitle">Quickstart</h3>
+      <img width="232" height="232" id="qr" alt="APK download QR code" />
+      <p>Scan on Android to download the APK</p>
+      <a id="direct"
+        >Direct download
+        <svg
+          width="19"
+          height="19"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M5 12h14m-6-6 6 6-6 6" /></svg
+      ></a>
+    </dialog>
+  </body>
+</html>
