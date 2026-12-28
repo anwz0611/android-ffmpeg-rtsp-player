@@ -6,17 +6,19 @@ import android.view.SurfaceView
 import android.view.inputmethod.EditorInfo
 import android.widget.Button
 import android.widget.EditText
+import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.jxj.ffmpegrtsp.lib.api.StreamPlayer
-import android.widget.FrameLayout
+import com.jxj.ffmpegrtsp.lib.api.NetworkOptions
 import com.jxj.ffmpegrtsp.lib.api.StreamConfig
+import com.jxj.ffmpegrtsp.lib.api.StreamPlayer
 import com.jxj.ffmpegrtsp.lib.api.VideoOptions
 import java.io.IOException
 
 class MainActivity : AppCompatActivity() {
     private lateinit var video: SurfaceView
     private lateinit var status: TextView
+    private lateinit var sampleButton: Button
     private var player: StreamPlayer? = null
     private var sample: OfflineSample? = null
     private var aspect = 16f / 9
@@ -47,7 +49,8 @@ class MainActivity : AppCompatActivity() {
             releasePlayer()
             status.setText(R.string.stopped)
         }
-        findViewById<Button>(R.id.sample).setOnClickListener { startVideo(null) }
+        sampleButton = findViewById(R.id.sample)
+        sampleButton.setOnClickListener { startVideo(null) }
     }
 
     private fun fitVideo() {
@@ -68,8 +71,12 @@ class MainActivity : AppCompatActivity() {
             val current = if (url != null) {
                 StreamPlayer.play(this, video, url)
             } else {
+                // Releasing a stream is asynchronous. A second tap could start two sessions.
+                sampleButton.isEnabled = false
                 val local = OfflineSample().also { sample = it }
                 val config = StreamConfig.Builder(local.inputUrl)
+                    // A single IDR arrives as a burst of ~30 UDP packets over loopback.
+                    .network(NetworkOptions.builder().socketBufferBytes(256 * 1024).build())
                     .video(VideoOptions.software(StreamConfig.SoftwareRenderMode.OPENGL))
                     .build()
                 StreamPlayer.playWithConfig(this, video, config)
@@ -88,7 +95,14 @@ class MainActivity : AppCompatActivity() {
                     show(getString(R.string.playing))
                 }
             }.setOnPlaybackStopped { show(getString(R.string.stopped)) }
-                .setOnError { code, _ -> show(getString(R.string.failure, code)) }
+                .setOnError { code, _ ->
+                    runOnUiThread {
+                        if (player === current) {
+                            if (sample != null) releasePlayer()
+                            status.text = getString(R.string.failure, code)
+                        }
+                    }
+                }
             sample?.play(assets, current) { finished ->
                 runOnUiThread {
                     if (player === current) {
@@ -113,6 +127,7 @@ class MainActivity : AppCompatActivity() {
         previous?.release()
         sample?.close()
         sample = null
+        sampleButton.isEnabled = true
     }
 
     override fun onStop() {

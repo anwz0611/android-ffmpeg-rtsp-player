@@ -2,6 +2,12 @@
 
 ## [2.0.1](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · 2026-12-25
 
+### Quickstart 修复 · 2026-12-28
+
+- 修复部分设备播放离线样片时开头黑屏、数秒后才出画面的问题。增大本机 RTP 接收缓冲，避免关键帧分包集中到达时溢出。
+- 样片播放期间禁用重复点击，停止或播放结束后可再次试播。
+- v2.0.1 更新了 `rtsp-quickstart.apk` 和 `SHA256SUMS.txt`，下载地址不变。SDK、完整 Demo 和 FFmpeg 源码包保持不变。
+
 ### 试用与接入
 
 - 新增 [Quickstart](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt) 中英文轻量应用。没有摄像头时可播放 12 秒 H.264 离线样片，也可粘贴 RTSP、RTMP、SRT 和 HTTP(S) 地址。
