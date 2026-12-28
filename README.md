@@ -1,8 +1,8 @@
 # Android FFmpeg RTSP Player
 
-**中文** · [English](README.en.md) · [API 文档](Android-API-Reference.md) · [版本记录](CHANGELOG.md) · [反馈问题](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)
+**中文** · [English](README.en.md) · [产品官网](https://anwz0611.github.io/android-ffmpeg-rtsp-player/) · [API 文档](Android-API-Reference.md) · [版本记录](CHANGELOG.md) · [反馈问题](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)
 
-[![Android 低延迟 RTSP 播放器，支持 H.264、HEVC、SRT 和 RTMP](screenshot/cover.png)](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1)
+[![Android 低延迟 RTSP 播放器，支持 H.264、HEVC、SRT 和 RTMP](screenshot/cover.png)](https://anwz0611.github.io/android-ffmpeg-rtsp-player/)
 
 **把网络摄像头、无人机或机器人的实时画面接到 Android 应用里。** 一行 Kotlin 即可播放 RTSP 流。手边没有摄像头，也可以用内置的 12 秒样片体验播放。
 
@@ -11,6 +11,8 @@
 个人和企业可免费商用，限同时播放一路。Android 7.0+ · FFmpeg 8.1.4 · arm64-v8a / armeabi-v7a / x86_64
 
 ## 先看画面，再接设备
+
+[观看演示录像](https://anwz0611.github.io/android-ffmpeg-rtsp-player/) · [手机扫码安装](https://anwz0611.github.io/android-ffmpeg-rtsp-player/#downloads) · [下载分享海报](https://anwz0611.github.io/android-ffmpeg-rtsp-player/assets/poster-zh.png)
 
 | v2.0.1 下载 | 适合谁 | 包含内容 |
 | --- | --- | --- |
@@ -27,6 +29,10 @@
 [全部发布文件](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · [SHA-256 校验值][checks] · [Quickstart 源码](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt)
 
 ## 接入自己的应用
+
+**[在线生成 Kotlin 或 Java 代码](https://anwz0611.github.io/android-ffmpeg-rtsp-player/#start)**。选好协议、解码方式和音频开关，依次复制 Gradle、Manifest 和 Activity 代码。点击「分享这套配置」即可把选项发给同事，无需提供摄像头地址。
+
+[RTSP 走 UDP · Kotlin](https://anwz0611.github.io/android-ffmpeg-rtsp-player/?protocol=RTSP&transport=UDP&language=kt#start) · [SRT 开启音频 · Java](https://anwz0611.github.io/android-ffmpeg-rtsp-player/?protocol=SRT&audio=on&language=java#start) · [HLS 软解](https://anwz0611.github.io/android-ffmpeg-rtsp-player/?protocol=HLS&decoder=software#start)
 
 将 [ffmpegrtsp-lib.aar][aar] 放进 `app/libs/`，设置 `minSdk` 至少为 24。在 `app/build.gradle.kts` 中加入依赖，已有的 AndroidX 和 Material 依赖可复用。AAR 内置 R8 规则。
 

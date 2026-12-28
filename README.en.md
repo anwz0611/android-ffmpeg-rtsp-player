@@ -1,8 +1,8 @@
 # Android FFmpeg RTSP Player
 
-[中文](README.md) · **English** · [API reference in Chinese](Android-API-Reference.md) · [Release notes](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · [Report a problem](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)
+[中文](README.md) · **English** · [Product site](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/) · [API reference in Chinese](Android-API-Reference.md) · [Release notes](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · [Report a problem](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)
 
-[![Low-latency RTSP player for Android with H.264, HEVC, SRT and RTMP](screenshot/cover.png)](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1)
+[![Low-latency RTSP player for Android with H.264, HEVC, SRT and RTMP](screenshot/cover.png)](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/)
 
 **Show live video from an IP camera, drone or robot in your Android app.** Start an RTSP stream with one Kotlin call. No camera handy? Try the 12-second offline clip first.
 
@@ -11,6 +11,8 @@
 Free commercial use for one stream at a time. Android 7.0+ · FFmpeg 8.1.4 · arm64-v8a / armeabi-v7a / x86_64
 
 ## Pick a download
+
+[Watch both demos](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/) · [Scan a QR code to install on Android](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/#downloads) · [Download the share poster](https://anwz0611.github.io/android-ffmpeg-rtsp-player/assets/poster-en.png)
 
 | v2.0.1 | Best for | What you get |
 | --- | --- | --- |
@@ -27,6 +29,10 @@ Paste an RTSP, RTMP, SRT or HTTP(S) URL and tap **Play URL** for hardware decodi
 [All release assets](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · [SHA-256 checksums][checks] · [Quickstart source](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt)
 
 ## Play a stream in your app
+
+**[Generate Kotlin or Java code](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/#start)** for your stream. Choose the transport, decoder and audio settings, then copy the Gradle, manifest and activity snippets. Share a preset without including a camera address.
+
+[RTSP over UDP · Kotlin](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/?protocol=RTSP&transport=UDP&language=kt#start) · [SRT with audio · Java](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/?protocol=SRT&audio=on&language=java#start) · [HLS with software decoding](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/?protocol=HLS&decoder=software#start)
 
 Save [ffmpegrtsp-lib.aar][aar] in `app/libs/`, set `minSdk` to 24 or higher and add the following to `app/build.gradle.kts`. Reuse compatible AndroidX and Material dependencies if already present. The AAR includes R8 rules.
 
