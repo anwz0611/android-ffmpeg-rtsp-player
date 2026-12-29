@@ -20,7 +20,7 @@ Free commercial use for one stream at a time. Android 7.0+ · FFmpeg 8.1.4 · ar
 | --- | --- | --- |
 | [Quickstart APK][quick] · 20.2 MiB | Trying playback | Offline sample and URL player in English and Chinese |
 | [Core AAR][aar] · 15.4 MiB | Integrating the SDK | Player without AI plugins or model weights |
-| [Full demo APK][full] · 174.1 MiB | Evaluating advanced features | Multi-camera preview, recording, YUV frames and Vulkan detection with bundled models |
+| [Full demo APK][full] · 174.2 MiB | Evaluating advanced features | Multi-camera preview, recording, YUV frames and Vulkan detection with bundled models |
 
 Install Quickstart and tap **Play offline sample**. The frame number and timer track playback of a silent H.264 stream. The app sends RTP packets over loopback and uses FFmpeg software decoding with OpenGL. The timer shows clip position only.
 

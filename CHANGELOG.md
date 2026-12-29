@@ -2,6 +2,14 @@
 
 ## [2.0.1](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · 2026-12-25
 
+### 播放与录制更新 · 2026-12-29
+
+- 新增 `StreamConfig.Builder.preRecordEnabled(false)`。轻量版只做预览，关闭了预录缓存。需要随时开始录像时可保留 SDK 默认设置。
+- RTSP 首次打开收到 404 时报告找不到流。已播放的流中断后，重连期间遇到 404 会按恢复策略继续重试。
+- 视频首帧确认后再通知播放开始。改进前后台切换、切源、释放及硬解故障恢复期间的回调顺序。
+- 录制写入或收尾失败时返回 `RECORD_ERROR`，完整 Demo 跳过失败文件的相册导入。截图失败可按[具体错误码](Android-API-Reference.md#六截图功能)处理。
+- 同步更新核心 AAR、轻量版和完整 Demo。更新时请使用本次发布的 [SHA256SUMS.txt](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/SHA256SUMS.txt) 校验下载文件。
+
 ### Quickstart 修复 · 2026-12-28
 
 - 修复部分设备播放离线样片时开头黑屏、数秒后才出画面的问题。增大本机 RTP 接收缓冲，避免关键帧分包集中到达时溢出。

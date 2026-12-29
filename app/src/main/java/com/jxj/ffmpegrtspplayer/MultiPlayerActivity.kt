@@ -15,6 +15,7 @@ import android.widget.TextView
 import android.widget.Toast
 import com.jxj.ffmpegrtsp.lib.api.AudioOptions
 import com.jxj.ffmpegrtsp.lib.api.StreamConfig
+import com.jxj.ffmpegrtsp.lib.api.StreamErrorCode
 import com.jxj.ffmpegrtsp.lib.api.StreamPlayer
 import com.jxj.ffmpegrtsp.lib.api.StreamPlayerRuntime
 import com.jxj.ffmpegrtsp.lib.api.VideoInfo
@@ -422,6 +423,17 @@ class MultiPlayerActivity : BaseInsetsActivity() {
                 }
                 .setOnError { errorCode, errorMessage ->
                     runOnUiThread {
+                        if (errorCode == StreamErrorCode.RECORD_ERROR) {
+                            // A failed recording can still emit onRecordingStopped. Skip the album import.
+                            pendingRecordingFile = null
+                            pendingRecordingDisplayName = null
+                            requestedRecordingFile = null
+                            lastRecordPath = null
+                            lastEventMessage = "录制失败: $errorMessage"
+                            toast(lastEventMessage)
+                            updateUi()
+                            return@runOnUiThread
+                        }
                         errorCount += 1
                         Log.e(TAG, "player[$displayId] error: $errorCode, $errorMessage")
                         updateStatus("异常")
@@ -650,9 +662,9 @@ class MultiPlayerActivity : BaseInsetsActivity() {
 
         private fun importPendingRecordingToAlbum() {
             val sourceFile = pendingRecordingFile
+            val requestedFile = requestedRecordingFile
             val displayName = pendingRecordingDisplayName
             if (sourceFile == null || displayName.isNullOrBlank()) {
-                toast("录制已停止")
                 updateUi()
                 return
             }
@@ -666,9 +678,9 @@ class MultiPlayerActivity : BaseInsetsActivity() {
                 runCatching {
                     val actualSource = when {
                         MediaStoreSaver.awaitFileReady(sourceFile) -> sourceFile
-                        requestedRecordingFile != null &&
-                            requestedRecordingFile != sourceFile &&
-                            MediaStoreSaver.awaitFileReady(requestedRecordingFile!!) -> requestedRecordingFile!!
+                        requestedFile != null &&
+                            requestedFile != sourceFile &&
+                            MediaStoreSaver.awaitFileReady(requestedFile) -> requestedFile
                         else -> throw IllegalStateException("源文件不存在或未完成写入: ${sourceFile.absolutePath}")
                     }
                     val savedMedia = MediaStoreSaver.saveToAlbum(
@@ -684,7 +696,7 @@ class MultiPlayerActivity : BaseInsetsActivity() {
                     savedMedia
                 }.onSuccess { savedMedia ->
                     runOnUiThread {
-                        requestedRecordingFile = null
+                        if (requestedRecordingFile == requestedFile) requestedRecordingFile = null
                         lastRecordPath = savedMedia.displayPath
                         toast("通道 $displayId 录制已保存到相册")
                         lastEventMessage = "最近录制: ${savedMedia.displayPath}"
@@ -693,7 +705,7 @@ class MultiPlayerActivity : BaseInsetsActivity() {
                 }.onFailure { error ->
                     Log.e(TAG, "player[$displayId] import recording failed", error)
                     runOnUiThread {
-                        requestedRecordingFile = null
+                        if (requestedRecordingFile == requestedFile) requestedRecordingFile = null
                         lastRecordPath = sourceFile.absolutePath
                         toast("通道 $displayId 保存录制失败: ${error.message}")
                         lastEventMessage = "保存失败，临时文件: ${sourceFile.absolutePath}"

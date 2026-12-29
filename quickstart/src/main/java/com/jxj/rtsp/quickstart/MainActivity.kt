@@ -69,12 +69,14 @@ class MainActivity : AppCompatActivity() {
         status.setText(R.string.loading)
         try {
             val current = if (url != null) {
-                StreamPlayer.play(this, video, url)
+                val config = StreamConfig.Builder(url).preRecordEnabled(false).build()
+                StreamPlayer.playWithConfig(this, video, config)
             } else {
-                // Releasing a stream is asynchronous. A second tap could start two sessions.
+                // Keep the sample running on repeated taps.
                 sampleButton.isEnabled = false
                 val local = OfflineSample().also { sample = it }
                 val config = StreamConfig.Builder(local.inputUrl)
+                    .preRecordEnabled(false)
                     // A single IDR arrives as a burst of ~30 UDP packets over loopback.
                     .network(NetworkOptions.builder().socketBufferBytes(256 * 1024).build())
                     .video(VideoOptions.software(StreamConfig.SoftwareRenderMode.OPENGL))

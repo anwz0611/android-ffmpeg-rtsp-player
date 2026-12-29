@@ -340,6 +340,16 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
             }
             .setOnError { errorCode, errorMessage ->
                 runOnUiThread {
+                    if (errorCode == StreamErrorCode.RECORD_ERROR) {
+                        // A failed recording can still emit onRecordingStopped. Skip the album import.
+                        pendingRecordingFile = null
+                        pendingRecordingDisplayName = null
+                        requestedRecordingFile = null
+                        lastRecordingPath = null
+                        showToast("录制失败: $errorMessage")
+                        updateUI()
+                        return@runOnUiThread
+                    }
                     isPlaybackRequested = false
                     playbackErrorCount += 1
                     lastErrorSummary = "$errorCode / $errorMessage"
@@ -658,9 +668,9 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
 
     private fun importPendingRecordingToAlbum() {
         val sourceFile = pendingRecordingFile
+        val requestedFile = requestedRecordingFile
         val displayName = pendingRecordingDisplayName
         if (sourceFile == null || displayName.isNullOrBlank()) {
-            showToast("录制已停止")
             updateUI()
             return
         }
@@ -674,9 +684,9 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
             runCatching {
                 val actualSource = when {
                     MediaStoreSaver.awaitFileReady(sourceFile) -> sourceFile
-                    requestedRecordingFile != null &&
-                        requestedRecordingFile != sourceFile &&
-                        MediaStoreSaver.awaitFileReady(requestedRecordingFile!!) -> requestedRecordingFile!!
+                    requestedFile != null &&
+                        requestedFile != sourceFile &&
+                        MediaStoreSaver.awaitFileReady(requestedFile) -> requestedFile
                     else -> throw IllegalStateException("源文件不存在或未完成写入: ${sourceFile.absolutePath}")
                 }
                 val savedMedia = MediaStoreSaver.saveToAlbum(
@@ -692,7 +702,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
                 savedMedia
             }.onSuccess { savedMedia ->
                 runOnUiThread {
-                    requestedRecordingFile = null
+                    if (requestedRecordingFile == requestedFile) requestedRecordingFile = null
                     lastRecordingPath = savedMedia.displayPath
                     showToast("录制已保存到相册")
                     updateUI()
@@ -700,7 +710,7 @@ class SinglePlayerActivity : BaseInsetsActivity(), SurfaceHolder.Callback {
             }.onFailure { error ->
                 Log.e(TAG, "failed to import recording", error)
                 runOnUiThread {
-                    requestedRecordingFile = null
+                    if (requestedRecordingFile == requestedFile) requestedRecordingFile = null
                     lastRecordingPath = sourceFile.absolutePath
                     showToast("保存到相册失败: ${error.message}")
                     updateUI()

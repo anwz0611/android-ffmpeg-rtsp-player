@@ -20,7 +20,7 @@
 | --- | --- | --- |
 | [Quickstart APK][quick] · 20.2 MiB | 想马上试播 | 离线样片、地址播放、中英文界面 |
 | [播放器 AAR][aar] · 15.4 MiB | 已有 Android 项目 | 播放核心，无需 AI 插件和模型 |
-| [完整 Demo APK][full] · 174.1 MiB | 要评估多路或 AI | 多路预览、截图录像、YUV 取帧、Vulkan 识别和示例模型 |
+| [完整 Demo APK][full] · 174.2 MiB | 要评估多路或 AI | 多路预览、截图录像、YUV 取帧、Vulkan 识别和示例模型 |
 
 安装 Quickstart 后点击 **播放离线样片**，观察计时器和帧号。样片通过本机回环送入 H.264 RTP 包，走 FFmpeg 软解和 OpenGL 渲染。它可以验证本地播放流程，画面上的计时器仅显示样片进度。
 

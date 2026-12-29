@@ -311,7 +311,10 @@ player.play();
 说明：
 
 - 如果播放器已经开始播放，不会重复发起播放操作
-- 如果播放器正在执行其他异步操作，本次调用不会发起新的播放操作
+- 新播放器绑定尚未进入或已经离开 `RESUMED` 的 `LifecycleOwner` 时，依赖 Surface 的首次播放会等待该 owner 恢复。其他页面回到前台不会触发这次播放。`stop()` 和 `release()` 可以取消等待
+- 播放器因应用进入后台而处于 `PAUSED` 时，重复调用 `play()` 会保留原会话，回到前台后自动恢复
+- 需要 Surface 的已有会话在后台请求重播，或重播排队后应用又退到后台时，SDK 会等到前台再连接。`stop()` 和 `release()` 会取消等待。显式允许无 Surface 启动的播放器仍可在后台请求播放
+- 停播或停播状态下切源尚未完成时，`play()` 会等操作完成后再启动。其他播放操作进行中时不会重复启动
 
 ### 3.4 停止播放
 
@@ -323,6 +326,7 @@ player.stop();
 
 - `stop()` 会停止播放
 - 如果当前同时在录制，录制也会一并停止
+- 在后台暂停时也可以调用 `stop()`。主动停止会取消等待前台恢复的切源任务，回到前台不会自动重新拉流
 
 ### 3.5 切换播放源
 
@@ -334,7 +338,9 @@ player.switchSource("rtsp://your-server/backup-stream");
 
 - 新 URL 不能为空
 - 如果传入的 URL 与当前 URL 相同，会直接忽略
-- 切换完成后会触发 `setOnSourceChanged(...)`
+- 播放中切源时，底层开始连接新源后，`getState().getCurrentUrl()` 就会返回新地址。连接失败或首帧前停止后，`play()` 会重试该地址。要返回原源，可调用 `switchSource(原地址)`
+- 播放中切换成功后才会触发 `setOnSourceChanged(...)`。已停止时切换地址，配置成功即可收到通知
+- 在后台暂停时切源会关闭旧连接和旧录制文件。新连接等到回到前台再建立，连续切源只连接最后一个目标。此时 `getState().getCurrentUrl()` 在新连接启动时更新。若回到前台后切源任务仍在排队，应用又进入后台，任务会继续等到下一次回前台
 
 ### 3.6 释放播放器
 
@@ -346,7 +352,7 @@ player.release();
 
 - 调用后播放器不可继续使用
 - 可重复调用
-- `release()` 会解绑 `SurfaceView`，并异步销毁原生流。返回时底层清理可能仍在进行。
+- `release()` 会解绑 `SurfaceView`，并异步销毁原生流。返回时底层清理可能仍在进行，但该流已释放授权名额，可以立即创建新播放器。仅调用 `stop()` 或进入 `ERROR` 的播放器仍占用名额。
 - 对绑定了 `LifecycleOwner` 的播放器，手动释放也会移除该实例的生命周期观察者。从工作线程释放时，观察者由主线程移除。同一页面的其他播放器仍受各自的生命周期绑定管理。
 
 ### 3.7 设置音量
@@ -367,7 +373,8 @@ player.setVolume(0.5f);
 - `setVolume()` 只调整已经启用的音频输出，不会启用音频
 - 音量范围为 `0.0f ~ 1.0f`
 - `0.0f` 表示静音，`1.0f` 表示原始音量
-- 超出范围会抛出 `IllegalArgumentException`
+- 超出范围或传入 `NaN` 会抛出 `IllegalArgumentException`
+- 已有音频输出时，设置失败会抛出 `IllegalStateException`，`getVolume()` 保留上次成功的值
 - 音频渲染器尚未就绪时会先缓存设置值
 - 切流、断流恢复、音频组件重建后，会继续沿用最近一次设置的音量
 
@@ -394,6 +401,7 @@ player.attachSurface(surfaceView);
 - 适合先无预览播放、后续再显示画面的场景
 - 配置 `allowStartWithoutSurface(true)`，并选择软件解码或硬解 `CPU_FRAME_OPENGL` / `VULKAN` 后，启动时不要求提供 `Surface`
 - 挂载后复用当前流，不需要重新拉流
+- 重新绑定预览会保留 `RECOVERING`、`ERROR` 和已有播放错误。处于 `ERROR` 时可调用 `play()` 重试
 
 ### 3.10 动态移除预览 Surface
 
@@ -443,6 +451,8 @@ player.setOnPlaybackStarted(videoInfo -> {
     }
 });
 ```
+
+视频源会等到底层确认首帧后再通知播放开始。仅获取到媒体参数时，可通过媒体信息回调读取分辨率等信息。
 
 当媒体源不包含视频轨时，`videoInfo` 可能为 `null`。需要同时判断视频轨和音频轨时，使用媒体信息回调：
 
@@ -496,8 +506,13 @@ player.setOnError((errorCode, errorMessage) -> {
 ### 4.8 回调补充说明
 
 - 事件回调不保证在主线程触发；更新 Android View 前，应切换到主线程
-- 注册 `setOnStateChanged(...)` 后会立即收到当前状态
-- 如果播放器已经开始播放、正在录制、已经取得媒体信息或已有错误，注册对应回调后会立即收到最近一次结果
+- 注册 `setOnStateChanged(...)` 后会补发当前状态。连续相同的状态快照会合并，在状态回调中重复设置相同音量不会再触发状态回调
+- 每个播放器使用独立的串行事件队列。网络握手期间也能收到 `CONNECTING`。状态回调内可以读取 `getStreamStats()`，请避免在回调中阻塞等待同一路的下一条事件
+- 进入 `ERROR` 时可从同一份状态快照读取错误原因。对已创建的播放器调用 `play()` 重试时，状态进入 `CONNECTING` 并清除旧错误
+- 停播时切源成功后，即使在状态回调中立即调用 `play()`，仍会收到本次 `onSourceChanged`
+- 停止或切源后，上一轮尚未派发的播放开始和切源成功通知会失效
+- 如果播放器已经开始播放、正在录制、已经取得媒体信息或已有错误，注册对应回调后会补发最近一次结果。事件队列空闲时同步补发，已有回调在执行时按顺序排队
+- `release()` 会取消尚未执行的旧事件，正在执行的监听器可以正常返回。最终释放状态与其他状态回调串行派发，可能晚于 `release()` 返回
 - 所有 `setOnXxx(...)` 方法都返回 `StreamPlayer`，支持链式调用
 
 ---
@@ -625,7 +640,15 @@ RTSP 打开返回 `EBUSY` 时，`RecoveryStats.lastErrorCode` 为 `RESOURCE_LIMI
 
 首次尝试不计入 `attemptCount`。可恢复的网络错误会使播放器进入 `RECOVERING`，按退避间隔重试。默认无限重试，业务需要限制等待时可选 `limited(n)` 或 `disabled()`。启动期间调用 `stop()`、`switchSource(url)` 或 `release()` 会打断旧请求的连接等待和退避。
 
-中断回调触发超时后，打开输入失败按 `NETWORK_TIMEOUT(4)` 处理。FFmpeg 明确返回 400、401 或 403 时按 `CONFIGURATION_ERROR(30)` 结束，404 按 `STREAM_NOT_FOUND(17)` 结束，503 按可恢复的网络错误处理。达到尝试上限后通过播放器状态和错误回调报告最终错误。硬解等待首帧的路径在进入 `PLAYING` 时才累计恢复成功。
+中断回调触发超时后，打开输入失败按 `NETWORK_TIMEOUT(4)` 处理。FFmpeg 明确返回 400、401 或 403 时按 `CONFIGURATION_ERROR(30)` 结束，503 按可恢复的网络错误处理。RTSP 首次打开和启动重试收到 404 时按 `STREAM_NOT_FOUND(17)` 结束。已建立的 RTSP 会话断流后，重新打开输入收到 404 时按 `NETWORK_ERROR(5)` 退避重试，沿用原流 ID 和恢复策略，推流恢复后无需手动重播。
+
+视频流重连后暂时只有音频时，播放器按 `NO_DATA_AVAILABLE` 继续重试。原本就只有音频且启用了音频的流仍可恢复。首帧等待超时、重连时设置视频流或启动显示管线失败，都沿用本次恢复的重试次数上限。硬解在首帧显示后才计入恢复成功。
+
+启用恢复后，实时视频的硬解后端发生可重试故障时，播放器会重建播放会话。重建后如果在首帧到达前再次失败，会按同一恢复策略退避重试。硬解资源耗尽时报告 `RESOURCE_ALLOCATION_FAILED(16)`，硬解不支持输入编码时报告 `CODEC_NOT_SUPPORTED(6)`，这两类错误直接结束播放。
+
+前台实时视频处于 `PLAYING` 时，如果显示管线意外停止运行并持续 3 秒，播放器会触发恢复。暂停、切换展示目标和普通预览未绑定有效 Surface 期间暂停计时。无界面视频模式无需绑定 Surface。管线仍在运行但画面不再更新时，沿用渲染帧数停滞检测。
+
+最后一次尝试失败时，播放器立即报告错误，`RecoveryStats.lastErrorCode` 保留本次错误码，`nextBackoffMs` 为 0。进入 `ERROR` 后可在原播放器上直接调用 `play()`。SDK 会按需清理旧会话并复用流 ID，业务无需先调用 `stop()` 或 `release()`。
 
 - `RecoveryOptions.disabled()`
   禁用自动恢复。RTSP 首次连接失败或播放中断流后，由业务决定是否重新播放。
@@ -739,9 +762,9 @@ player.captureFrame(
 - `getWidth() / getHeight()`
   截图尺寸。
 - `getTimestampMs()`
-  截图时间，毫秒。
+  截图编码前的系统时间，单位为 Unix 毫秒。
 - `getFramePtsNs()`
-  帧时间戳，纳秒。
+  后端提供的原始帧时间戳，单位为纳秒。时间基准取决于后端，不能当作系统时间使用。
 - `getOutputPath()`
   输出路径。
 - `getImageBytes()`
@@ -770,7 +793,20 @@ player.captureFrame(request, result -> {
 });
 ```
 
-应用应根据 `StreamErrorCode` 判断错误类型，并将错误文本用于日志记录或用户提示。
+截图请求关联发起时的播放会话。停播或切源过程中发起截图会收到 `INVALID_STATE`。截图回调送达前发生停播、切源或重播时，SDK 会丢弃旧结果，向本次请求单独传入的失败监听器报告 `OPERATION_CANCELLED`。没有单独传入失败监听器时，取消不会触发播放器全局错误。释放播放器后不再派发截图结果。已经写入的截图文件不会自动删除，建议不同请求使用独立文件名。
+
+截图错误通过 `StreamErrorCode` 返回，播放状态保持不变。可以使用 `getValue()` 读取原始错误码。
+
+| 错误码 | 枚举 | 含义 |
+|---|---|---|
+| -20001 | `CAPTURE_ERROR_INVALID_ARGUMENT` | 截图参数无效 |
+| -20002 | `CAPTURE_ERROR_UNSUPPORTED` | 当前环境不支持截图 |
+| -20003 | `CAPTURE_ERROR_SURFACE_NOT_READY` | 预览尚未就绪 |
+| -20004 | `CAPTURE_ERROR_CAPTURE_IN_PROGRESS` | 同一路已有截图任务，重建预览窗口不会解除该限制 |
+| -20005 | `CAPTURE_ERROR_PIXEL_COPY_FAILED` | PixelCopy 复制失败 |
+| -20006 | `CAPTURE_ERROR_IO_FAILED` | 编码或写入失败 |
+| -20007 | `CAPTURE_ERROR_TIMEOUT` | 截图超时 |
+| -20008 | `CAPTURE_ERROR_INTERNAL` | 截图内部错误 |
 
 ### 6.7 使用建议
 
@@ -783,6 +819,16 @@ player.captureFrame(request, result -> {
 ## 七、录制功能
 
 ### 7.1 开始录制
+
+默认开启预录。只做预览时，可以关闭压缩包预缓存，减少缓存占用。
+
+```java
+StreamConfig config = new StreamConfig.Builder(url)
+        .preRecordEnabled(false)
+        .build();
+```
+
+`config.isPreRecordEnabled()` 返回当前配置。关闭预录后仍可调用 `startRecording()`。视频按包录制时会等待下一帧可独立解码的画面，关键帧间隔较长时，文件开头可能晚于点击时刻。
 
 ```java
 File outputFile = new File(
@@ -817,9 +863,18 @@ player.setOnRecordingStopped(() -> {
 
 ### 7.3 录制补充说明
 
+- 请在播放状态为 `PLAYING` 且没有待完成的播放或切源操作时开始录制。已创建的播放器在停播、连接、恢复或播放失败时请求录制，`onError` 会返回 `INVALID_STATE`，保留已有播放错误
 - 已经处于录制状态时，再次调用 `startRecording()` 不会启动第二个录制任务
+- 调用 `stopRecording()` 后可立即调用 `startRecording(新路径)`。停录期间只保留最后一个新路径，旧文件关闭后继续录制。再次停录、停止播放、切源或释放播放器会取消待启动的录制
 - `outputPath` 应指向应用有写权限的完整文件路径；写入公共媒体目录应使用 MediaStore，或由应用自行迁移文件
-- 如果调用 `stop()`，当前播放会话的录制也会一并停止
+- 开始录制后立即调用 `stopRecording()`，SDK 会在启动成功后执行停录。如果启动失败，会报告启动错误，且不会为未启动的录制发送停录回调。若已排队新的录制路径且仍在播放，会继续启动新录制。旧文件停录失败时会取消故障前已排队的下一段
+- 进入后台暂停时，已经启动的录制保留原文件。回到前台不会重新打开或截断已关闭的文件。后台调用 `stopRecording()`、`stop()` 或切源后，需要再次主动调用 `startRecording()` 才能开始新录制
+- 调用 `stop()` 或切换播放源会关闭旧录制文件。已成功启动的录制结束时会通知一次 `onRecordingStopped`，重播或切源完成后可以重新录制
+- 播放状态允许录制时，路径为空会通过 `onError` 返回 `INVALID_ARGUMENT`，文件创建失败返回 `RECORD_ERROR`（10）。正在播放的会话继续播放
+- 录制过程中写包、刷新编码器、写 MP4 文件尾或关闭文件失败时，SDK 会自动结束这一段录制，取消排队的下一段。播放可以继续。SDK 会先通过 `onError(RECORD_ERROR, message)` 报告首次故障，再为已开始的录制发送一次 `onRecordingStopped`。该回调表示录制结束，不能单独作为文件可用的依据
+- 开始录制的回调表示录制任务已启动。若停录时仍未写入视频样本，例如关闭预录后在首个关键帧到达前停录，SDK 会报告 `RECORD_ERROR`，随后通知停录。输出路径上可能保留无效文件，应用应跳过上传或回放
+- 在 `onError(RECORD_ERROR, ...)` 中可以主动调用 `startRecording(新路径)`。若旧文件正在关闭，SDK 会在停录命令结束且播放仍可录制时启动最后一次主动请求。`stopRecording()`、停播、切源、释放均会取消等待中的重试
+- 录制线程退出超时也会报告 `RECORD_ERROR`。SDK 会等待写线程退出后在后台释放剩余资源。清理完成前请勿复用旧文件路径。存储恢复且清理完成后，可在原播放器上主动发起新录制
 - 如果调用 `release()`，录制状态也会被清理
 
 ---
@@ -1583,7 +1638,8 @@ player.setOnMediaInfoReady(mediaInfo -> {
 - `INVALID_ARGUMENT`、`INVALID_PARAMETER`、`INVALID_STATE`
 - `NETWORK_TIMEOUT`、`NETWORK_ERROR`、`CONNECTION_FAILED`、`RECONNECTION_FAILED`
 - `STREAM_NOT_FOUND`、`STREAM_INFO_FAILED`、`NO_DATA_AVAILABLE`、`BUFFER_TIMEOUT`
-- `DECODE_ERROR`、`DECODE_FAILED`、`RENDER_ERROR`
+- `CODEC_NOT_SUPPORTED`、`DECODE_ERROR`、`DECODE_FAILED`、`RENDER_ERROR`
+- `RECORD_ERROR`、[截图错误码](#六截图功能)
 - `RESOURCE_LIMIT_EXCEEDED`、`RESOURCE_ALLOCATION_FAILED`、`MEMORY_ALLOCATION_FAILED`
 - `INITIALIZATION_ERROR`、`CONFIGURATION_FAILED`、`OPERATION_CANCELLED`、`OPERATION_FAILED`
 - `CLEANUP_ERROR`、`CLEANUP_FAILED`、`NOT_INITIALIZED`
@@ -1629,7 +1685,7 @@ player.setOnMediaInfoReady(mediaInfo -> {
 - `getWidth() / getHeight()`
   截图尺寸。
 - `getTimestampMs()`
-  截图时间。
+  截图编码前的系统时间，单位为 Unix 毫秒。
 - `getFramePtsNs()`
   帧时间戳。
 - `getOutputPath()`
