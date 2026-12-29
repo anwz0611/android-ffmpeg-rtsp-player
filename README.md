@@ -16,7 +16,7 @@
 
 [观看演示录像](https://anwz0611.github.io/android-ffmpeg-rtsp-player/) · [手机扫码安装](https://anwz0611.github.io/android-ffmpeg-rtsp-player/#downloads) · [下载分享海报](https://anwz0611.github.io/android-ffmpeg-rtsp-player/assets/poster-zh.png)
 
-| v2.0.1 下载 | 适合谁 | 包含内容 |
+| v2.0.2 下载 | 适合谁 | 包含内容 |
 | --- | --- | --- |
 | [Quickstart APK][quick] · 20.2 MiB | 想马上试播 | 离线样片、地址播放、中英文界面 |
 | [播放器 AAR][aar] · 15.4 MiB | 已有 Android 项目 | 播放核心，无需 AI 插件和模型 |
@@ -28,7 +28,7 @@
 
 <p align="center"><img src="screenshot/quickstart.png" width="680" alt="Quickstart 实测画面，包含样片计时器、帧号和视频地址输入框"></p>
 
-[全部发布文件](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · [SHA-256 校验值][checks] · [Quickstart 源码](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt)
+[全部发布文件](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.2) · [SHA-256 校验值][checks] · [Quickstart 源码](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt)
 
 ## 接入自己的应用
 
@@ -131,8 +131,8 @@ Windows 也可在仓库根目录运行 `gradlew.bat :quickstart:assembleDebug`�
 使用中遇到问题，欢迎[提交 Issue](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)，请隐藏账号、密码和私有地址。交流与商业授权可加入 **QQ 群 647718711**。如果项目帮你接通了第一路视频，欢迎点一个 Star。
 
 [recording]: https://raw.githubusercontent.com/anwz0611/android-ffmpeg-rtsp-player/main/screenshot/desktop-rtsp.mp4
-[quick]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk
-[aar]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpegrtsp-lib.aar
-[full]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/app-release.apk
-[checks]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/SHA256SUMS.txt
-[source]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpeg-8.1.4-android-source.tar
+[quick]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/rtsp-quickstart.apk
+[aar]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/ffmpegrtsp-lib.aar
+[full]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/app-release.apk
+[checks]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/SHA256SUMS.txt
+[source]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/ffmpeg-8.1.4-android-source.tar

@@ -1,6 +1,6 @@
 # Android API 参考文档
 
-[返回首页](README.md) · [轻量示例](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt) · [下载 v2.0.1](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1)
+[返回首页](README.md) · [轻量示例](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt) · [下载 v2.0.2](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.2)
 
 本文档介绍 FFmpegStreamPlayer SDK 的 Android 接入方式，以及播放配置、事件回调、截图、录制、画面变换和实时 AI 视频处理接口。
 

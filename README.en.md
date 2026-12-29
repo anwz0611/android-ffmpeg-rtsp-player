@@ -1,6 +1,6 @@
 # Android FFmpeg RTSP Player
 
-[中文](README.md) · **English** · [Product site](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/) · [API reference in Chinese](Android-API-Reference.md) · [Release notes](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · [Report a problem](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)
+[中文](README.md) · **English** · [Product site](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/) · [API reference in Chinese](Android-API-Reference.md) · [Release notes](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.2) · [Report a problem](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose)
 
 **Low-latency RTSP playback on Android.** Watch the red digits. The top clock runs in a desktop browser. Below it, Quickstart plays that same desktop over RTSP in the MuMu Android emulator.
 
@@ -16,7 +16,7 @@ Free commercial use for one stream at a time. Android 7.0+ · FFmpeg 8.1.4 · ar
 
 [Watch both demos](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/) · [Scan a QR code to install on Android](https://anwz0611.github.io/android-ffmpeg-rtsp-player/en/#downloads) · [Download the share poster](https://anwz0611.github.io/android-ffmpeg-rtsp-player/assets/poster-en.png)
 
-| v2.0.1 | Best for | What you get |
+| v2.0.2 | Best for | What you get |
 | --- | --- | --- |
 | [Quickstart APK][quick] · 20.2 MiB | Trying playback | Offline sample and URL player in English and Chinese |
 | [Core AAR][aar] · 15.4 MiB | Integrating the SDK | Player without AI plugins or model weights |
@@ -28,7 +28,7 @@ Paste an RTSP, RTMP, SRT or HTTP(S) URL and tap **Play URL** for hardware decodi
 
 <p align="center"><img src="screenshot/quickstart.png" width="680" alt="Offline RTP playback with a running frame counter and a field for your own URL"></p>
 
-[All release assets](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.1) · [SHA-256 checksums][checks] · [Quickstart source](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt)
+[All release assets](https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/tag/v2.0.2) · [SHA-256 checksums][checks] · [Quickstart source](quickstart/src/main/java/com/jxj/rtsp/quickstart/MainActivity.kt)
 
 ## Play a stream in your app
 
@@ -131,8 +131,8 @@ On Windows, run `gradlew.bat :quickstart:assembleDebug` from the project root. F
 [Report an issue](https://github.com/anwz0611/android-ffmpeg-rtsp-player/issues/new/choose) with credentials and private URLs removed. For licensing and support, join QQ group **647718711**. If the sample helped you get your first stream running, a Star helps other Android developers find it.
 
 [recording]: https://raw.githubusercontent.com/anwz0611/android-ffmpeg-rtsp-player/main/screenshot/desktop-rtsp.mp4
-[quick]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/rtsp-quickstart.apk
-[aar]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpegrtsp-lib.aar
-[full]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/app-release.apk
-[checks]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/SHA256SUMS.txt
-[source]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.1/ffmpeg-8.1.4-android-source.tar
+[quick]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/rtsp-quickstart.apk
+[aar]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/ffmpegrtsp-lib.aar
+[full]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/app-release.apk
+[checks]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/SHA256SUMS.txt
+[source]: https://github.com/anwz0611/android-ffmpeg-rtsp-player/releases/download/v2.0.2/ffmpeg-8.1.4-android-source.tar
